@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator &amp; Days Between Two Dates — PlainKit</title>
+  <meta name="description" content="Find your exact age in years, months, days, and next birthday countdown—or count total days and weekdays between any two dates. Free and instant.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/age-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Age and Date Difference Calculator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/age-calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Calculate exact age from date of birth or count calendar days and weekdays between two dates."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://arsalfam1.github.io/plainkit/" },
+          { "@type": "ListItem", "position": 2, "name": "Age & Date Calculator", "item": "https://arsalfam1.github.io/plainkit/tools/age-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this handle leap years accurately?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It calculates using real calendar dates including February 29 in leap years rather than dividing by 365."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as a weekday in the date difference tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monday through Friday are counted as weekdays, excluding Saturdays and Sundays. Public holidays vary by country, so subtract any local holidays manually."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Age &amp; Date Calculator</span>
+        </nav>
+        <h1>Age &amp; Date Difference Calculator</h1>
+        <p class="page-intro">Find your exact age on any date—or count total days, weeks, and weekdays between two dates for project deadlines or forms.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <section class="panel" aria-label="Exact age calculator">
+          <div class="panel-title"><span>Age calculator</span></div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="age-dob">Date of birth</label>
+              <input type="date" id="age-dob" value="2000-01-15">
+            </div>
+            <div class="field">
+              <label for="age-asof">Age as of</label>
+              <input type="date" id="age-asof">
+            </div>
+          </div>
+
+          <div class="result-hero" style="margin-top:18px;" aria-live="polite">
+            <div class="result-label">Exact age</div>
+            <div class="result-big" id="age-main">—</div>
+            <div class="result-sub" id="age-sub"></div>
+          </div>
+
+          <div class="stat-grid-3">
+            <div class="stat-box">
+              <div class="stat-name">Total months</div>
+              <div class="stat-val" id="age-months">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Total weeks</div>
+              <div class="stat-val" id="age-weeks">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Total days</div>
+              <div class="stat-val" id="age-days">—</div>
+            </div>
+          </div>
+          <p id="age-bday" style="font-size:0.9rem;color:var(--ink-secondary);margin:0;"></p>
+        </section>
+
+        <section class="panel" aria-label="Days between two dates">
+          <div class="panel-title"><span>Days between two dates</span></div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="dt-start">Start date</label>
+              <input type="date" id="dt-start">
+            </div>
+            <div class="field">
+              <label for="dt-end">End date</label>
+              <input type="date" id="dt-end">
+            </div>
+          </div>
+
+          <label class="check-row" style="margin-top:12px;">
+            <input type="checkbox" id="dt-include-end"> Include end date (+1 day)
+          </label>
+
+          <div class="result-hero" style="margin-top:18px;" aria-live="polite">
+            <div class="result-label">Total span</div>
+            <div class="result-big" id="dt-days">—</div>
+            <div class="result-sub" id="dt-breakdown"></div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-name">Weekdays (Mon–Fri)</div>
+              <div class="stat-val" id="dt-weekdays">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Weekend days</div>
+              <div class="stat-val" id="dt-weekends">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Handy for forms, contracts, and deadlines</h2>
+            <p>Visa forms, job applications, and school admissions often ask for your exact age in years, months, and days on a specific cutoff date. Changing the <strong>Age as of</strong> box gives you that exact figure without counting on your fingers.</p>
+            <p>On the right side, the weekday counter helps estimate notice periods, shipping windows, or sprint lengths.</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Does this handle leap years accurately?</summary>
+                <p>Yes—it compares real calendar dates, so February 29 is included properly.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do you save my birthday anywhere?</summary>
+                <p>No. Everything runs right in your browser tab.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="percentage-calculator.html">Percentage Calculator<small>Discounts, shares &amp; percent change</small></a></li>
+              <li><a href="loan-calculator.html">Loan Calculator<small>Count months and interest saved</small></a></li>
+              <li><a href="compound-interest-calculator.html">Compound Interest Calculator<small>Project savings over years</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const DAY_MS = 86400000;
+      const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+      function parseUTC(iso) {
+        if (!iso) return null;
+        const p = iso.split("-").map(Number);
+        if (p.length !== 3) return null;
+        return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+      }
+
+      function toISO(d) {
+        return d.toISOString().slice(0, 10);
+      }
+
+      function diffYMD(start, end) {
+        let years = end.getUTCFullYear() - start.getUTCFullYear();
+        let months = end.getUTCMonth() - start.getUTCMonth();
+        let days = end.getUTCDate() - start.getUTCDate();
+        if (days < 0) {
+          months--;
+          const prevMonthDays = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 0)).getUTCDate();
+          days += prevMonthDays;
+        }
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+        return { years: years, months: months, days: days };
+      }
+
+      function updateAge() {
+        const dob = parseUTC(document.getElementById("age-dob").value);
+        const asof = parseUTC(document.getElementById("age-asof").value);
+        if (!dob || !asof || dob > asof) {
+          document.getElementById("age-main").textContent = "Check dates";
+          document.getElementById("age-sub").textContent = "Birth date must be on or before the target date.";
+          document.getElementById("age-months").textContent = "—";
+          document.getElementById("age-weeks").textContent = "—";
+          document.getElementById("age-days").textContent = "—";
+          document.getElementById("age-bday").textContent = "";
+          return;
+        }
+
+        const ymd = diffYMD(dob, asof);
+        const totalDays = Math.round((asof - dob) / DAY_MS);
+        const totalMonths = ymd.years * 12 + ymd.months;
+
+        document.getElementById("age-main").textContent = ymd.years + " yrs, " + ymd.months + " mo, " + ymd.days + " d";
+        document.getElementById("age-sub").textContent = "Born on a " + WEEKDAYS[dob.getUTCDay()] + ".";
+        document.getElementById("age-months").textContent = totalMonths.toLocaleString("en-US");
+        document.getElementById("age-weeks").textContent = Math.floor(totalDays / 7).toLocaleString("en-US");
+        document.getElementById("age-days").textContent = totalDays.toLocaleString("en-US");
+
+        // Next birthday countdown relative to `asof`
+        let nextBday = new Date(Date.UTC(asof.getUTCFullYear(), dob.getUTCMonth(), dob.getUTCDate()));
+        if (nextBday < asof) {
+          nextBday = new Date(Date.UTC(asof.getUTCFullYear() + 1, dob.getUTCMonth(), dob.getUTCDate()));
+        }
+        const daysLeft = Math.round((nextBday - asof) / DAY_MS);
+        document.getElementById("age-bday").textContent =
+          daysLeft === 0
+            ? "Happy birthday! That lands right on your chosen date."
+            : "Next birthday is in " + daysLeft.toLocaleString("en-US") + " days (" + WEEKDAYS[nextBday.getUTCDay()] + ").";
+      }
+
+      function updateDates() {
+        let s = parseUTC(document.getElementById("dt-start").value);
+        let e = parseUTC(document.getElementById("dt-end").value);
+        if (!s || !e) return;
+        if (s > e) { const tmp = s; s = e; e = tmp; }
+        const inc = document.getElementById("dt-include-end").checked;
+        let span = Math.round((e - s) / DAY_MS) + (inc ? 1 : 0);
+
+        let weekdays = 0;
+        let weekends = 0;
+        const limitDate = new Date(s.getTime() + (span - 1) * DAY_MS);
+        if (span <= 20000) {
+          for (let t = s.getTime(); t <= limitDate.getTime(); t += DAY_MS) {
+            const dow = new Date(t).getUTCDay();
+            if (dow === 0 || dow === 6) weekends++;
+            else weekdays++;
+          }
+        } else {
+          weekdays = Math.round((span * 5) / 7);
+          weekends = span - weekdays;
+        }
+
+        const ymd = diffYMD(s, new Date(e.getTime() + (inc ? DAY_MS : 0)));
+        document.getElementById("dt-days").textContent = span.toLocaleString("en-US") + (span === 1 ? " day" : " days");
+        document.getElementById("dt-breakdown").textContent =
+          ymd.years + " yrs, " + ymd.months + " mo, " + ymd.days + " d (" + (span / 7).toFixed(1) + " weeks)";
+        document.getElementById("dt-weekdays").textContent = weekdays.toLocaleString("en-US");
+        document.getElementById("dt-weekends").textContent = weekends.toLocaleString("en-US");
+      }
+
+      const today = new Date();
+      const todayUTC = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+      const plus30 = new Date(todayUTC.getTime() + 30 * DAY_MS);
+      document.getElementById("age-asof").value = toISO(todayUTC);
+      document.getElementById("dt-start").value = toISO(todayUTC);
+      document.getElementById("dt-end").value = toISO(plus30);
+
+      ["age-dob", "age-asof"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", updateAge);
+      });
+      ["dt-start", "dt-end", "dt-include-end"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", updateDates);
+        document.getElementById(id).addEventListener("change", updateDates);
+      });
+
+      updateAge();
+      updateDates();
+    })();
+  </script>
+</body>
+</html>

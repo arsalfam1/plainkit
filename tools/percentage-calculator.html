@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage &amp; Discount Calculator (Instant Answers) — PlainKit</title>
+  <meta name="description" content="Calculate percentages, percent increase or decrease, sale discounts, and tax in seconds. Simple everyday calculators with plain answers and zero clutter.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/percentage-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Percentage & Discount Calculator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/percentage-calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free percentage calculator covering percent of a number, percent share, percentage change, and sale discounts with tax."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://arsalfam1.github.io/plainkit/" },
+          { "@type": "ListItem", "position": 2, "name": "Percentage Calculator", "item": "https://arsalfam1.github.io/plainkit/tools/percentage-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate percentage change between two numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subtract the old number from the new number, divide by the old number, then multiply by 100. A positive result is an increase; a negative result is a decrease."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are two 20% discounts the same as 40% off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Taking 20% off $100 leaves $80. Taking another 20% off $80 takes off $16, leaving $64—which is 36% off in total, not 40%."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Percentage Calculator</span>
+        </nav>
+        <h1>Percentage &amp; Discount Calculator</h1>
+        <p class="page-intro">Four quick calculators on one page so you never have to remember which number goes on top of the fraction.</p>
+      </div>
+
+      <div class="tool-workspace" style="margin-bottom:44px;">
+        <section class="panel" aria-label="Percent of a number">
+          <div class="panel-title"><span>1. What is X% of Y?</span></div>
+          <div class="pct-row">
+            <span>What is</span>
+            <input type="number" id="p1-pct" value="15" step="any" aria-label="Percentage">
+            <span>% of</span>
+            <input type="number" id="p1-val" value="240" step="any" aria-label="Number">
+            <span>?</span>
+          </div>
+          <div class="pct-out" aria-live="polite">
+            <span id="p1-note">15% of 240</span>
+            <strong id="p1-out">36</strong>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="X is what percent of Y">
+          <div class="panel-title"><span>2. X is what percent of Y?</span></div>
+          <div class="pct-row">
+            <input type="number" id="p2-part" value="45" step="any" aria-label="Part value">
+            <span>is what % of</span>
+            <input type="number" id="p2-whole" value="180" step="any" aria-label="Whole value">
+            <span>?</span>
+          </div>
+          <div class="pct-out" aria-live="polite">
+            <span id="p2-note">45 out of 180</span>
+            <strong id="p2-out">25%</strong>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Percentage increase or decrease">
+          <div class="panel-title"><span>3. Percentage increase or decrease</span></div>
+          <div class="pct-row">
+            <span>From</span>
+            <input type="number" id="p3-old" value="80" step="any" aria-label="Starting value">
+            <span>to</span>
+            <input type="number" id="p3-new" value="100" step="any" aria-label="Ending value">
+          </div>
+          <div class="pct-out" aria-live="polite">
+            <span id="p3-note">Change of +20</span>
+            <strong id="p3-out">+25%</strong>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Sale discount and tax calculator">
+          <div class="panel-title"><span>4. Discount &amp; final price</span></div>
+          <div class="field-grid-3">
+            <div class="field">
+              <label for="d-price">Original price</label>
+              <input type="number" id="d-price" value="120" min="0" step="any">
+            </div>
+            <div class="field">
+              <label for="d-off">Discount (%)</label>
+              <input type="number" id="d-off" value="25" min="0" max="100" step="any">
+            </div>
+            <div class="field">
+              <label for="d-tax">Tax (%)</label>
+              <input type="number" id="d-tax" value="0" min="0" max="100" step="any">
+            </div>
+          </div>
+          <div class="pct-out" aria-live="polite">
+            <span id="d-note">You save 30.00 before tax</span>
+            <strong id="d-out">90.00</strong>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Quick mental math trick</h2>
+            <p>Need a rough percentage in your head at a shop or meeting? Start with <strong>10%</strong> by moving the decimal point one spot to the left (10% of 240 is 24). Cut it in half for <strong>5%</strong> (12), and add them together for <strong>15%</strong> (36).</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>How do you calculate percentage change between two numbers?</summary>
+                <p>Subtract the old value from the new value, divide by the old value, and multiply by 100. For example, going from 80 to 100 is <code>(100 − 80) ÷ 80 × 100 = +25%</code>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Why is dropping 20% and then rising 20% not back to even?</summary>
+                <p>Because the rise is calculated on a smaller base. If a price drops from 100 to 80 (−20%) and rises 20%, 20% of 80 is only 16—so you end up at 96, not 100.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="profit-margin-calculator.html">Profit Margin Calculator<small>Compare margin vs. markup %</small></a></li>
+              <li><a href="compound-interest-calculator.html">Compound Interest Calculator<small>See percentages stack over years</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Apply tax &amp; discounts on a PDF bill</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      function fmt(n) {
+        if (!Number.isFinite(n)) return "—";
+        return Number(n.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 });
+      }
+      function fmt2(n) {
+        if (!Number.isFinite(n)) return "—";
+        return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function update() {
+        // 1
+        const p1 = Number(document.getElementById("p1-pct").value) || 0;
+        const v1 = Number(document.getElementById("p1-val").value) || 0;
+        document.getElementById("p1-note").textContent = fmt(p1) + "% of " + fmt(v1);
+        document.getElementById("p1-out").textContent = fmt((p1 / 100) * v1);
+
+        // 2
+        const part = Number(document.getElementById("p2-part").value) || 0;
+        const whole = Number(document.getElementById("p2-whole").value) || 0;
+        document.getElementById("p2-note").textContent = fmt(part) + " out of " + fmt(whole);
+        document.getElementById("p2-out").textContent = whole === 0 ? "—" : fmt((part / whole) * 100) + "%";
+
+        // 3
+        const oldV = Number(document.getElementById("p3-old").value) || 0;
+        const newV = Number(document.getElementById("p3-new").value) || 0;
+        const diff = newV - oldV;
+        document.getElementById("p3-note").textContent = "Difference: " + (diff >= 0 ? "+" : "") + fmt(diff);
+        if (oldV === 0) {
+          document.getElementById("p3-out").textContent = "—";
+        } else {
+          const chg = (diff / Math.abs(oldV)) * 100;
+          document.getElementById("p3-out").textContent = (chg >= 0 ? "+" : "") + fmt(chg) + "%";
+        }
+
+        // 4
+        const price = Math.max(0, Number(document.getElementById("d-price").value) || 0);
+        const off = Math.max(0, Math.min(100, Number(document.getElementById("d-off").value) || 0));
+        const tax = Math.max(0, Number(document.getElementById("d-tax").value) || 0);
+        const saved = price * (off / 100);
+        const afterDisc = price - saved;
+        const taxAmt = afterDisc * (tax / 100);
+        const finalPrice = afterDisc + taxAmt;
+        document.getElementById("d-note").textContent =
+          "You save " + fmt2(saved) + (tax > 0 ? " · Tax added: " + fmt2(taxAmt) : "");
+        document.getElementById("d-out").textContent = fmt2(finalPrice);
+      }
+
+      document.querySelectorAll("input").forEach(function (el) {
+        el.addEventListener("input", update);
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

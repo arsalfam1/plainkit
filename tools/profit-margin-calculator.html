@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Margin &amp; Markup Calculator (with Price Table) — PlainKit</title>
+  <meta name="description" content="Calculate gross profit, profit margin %, markup %, and target selling price from your cost. Built for online sellers, shops, and small businesses.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/profit-margin-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Profit Margin & Markup Calculator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/profit-margin-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free calculator to find gross profit, margin percentage, markup percentage, and suggested pricing table."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://arsalfam1.github.io/plainkit/" },
+          { "@type": "ListItem", "position": 2, "name": "Profit Margin Calculator", "item": "https://arsalfam1.github.io/plainkit/tools/profit-margin-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between margin and markup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Margin is profit divided by selling price. Markup is profit divided by your cost. For example, if you buy a product for $50 and sell it for $100, your profit is $50—that is a 100% markup, but a 50% profit margin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I include shipping or marketplace fees in my cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add packaging, shipping you absorb, payment fees, and platform commissions to your item cost so the margin reflects what you actually keep."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Profit Margin Calculator</span>
+        </nav>
+        <h1>Profit Margin &amp; Markup Calculator</h1>
+        <p class="page-intro">Check how much you actually keep on each sale, and see the exact selling price needed to hit a target margin.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <section class="panel" aria-label="Pricing inputs">
+          <div class="panel-title"><span>Item numbers</span></div>
+
+          <div class="tab-bar" role="tablist" aria-label="Calculation mode">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-pm-mode="price">From cost &amp; price</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-pm-mode="margin">From target margin</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="pm-currency">Currency</label>
+              <select id="pm-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="PKR">PKR (₨)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pm-cost">Product cost</label>
+              <input type="number" id="pm-cost" min="0" step="0.5" value="28">
+            </div>
+          </div>
+
+          <div class="field" id="pm-price-field" style="margin-top:14px;">
+            <label for="pm-price">Selling price</label>
+            <input type="number" id="pm-price" min="0" step="0.5" value="55">
+          </div>
+
+          <div class="field" id="pm-target-field" style="margin-top:14px;" hidden>
+            <label for="pm-target">Target profit margin (%)</label>
+            <div class="input-suffix">
+              <input type="number" id="pm-target" min="1" max="95" step="1" value="40">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="pm-extra">Fees / shipping per unit</label>
+              <input type="number" id="pm-extra" min="0" step="0.5" value="4">
+            </div>
+            <div class="field">
+              <label for="pm-qty">Monthly units sold</label>
+              <input type="number" id="pm-qty" min="1" step="1" value="50">
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Profit summary" aria-live="polite">
+          <div class="panel-title"><span>Profit breakdown</span></div>
+
+          <div class="result-hero">
+            <div class="result-label" id="pm-hero-label">Profit margin</div>
+            <div class="result-big" id="pm-main">—</div>
+            <div class="result-sub" id="pm-sub"></div>
+          </div>
+
+          <div class="stat-grid-3">
+            <div class="stat-box">
+              <div class="stat-name">Gross profit / unit</div>
+              <div class="stat-val" id="pm-profit">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Markup %</div>
+              <div class="stat-val" id="pm-markup">0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Monthly profit</div>
+              <div class="stat-val" id="pm-monthly">$0</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.875rem;font-weight:600;color:var(--ink);margin-bottom:8px;">Quick price ladder for your cost</div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Target margin</th>
+                  <th class="num">Markup needed</th>
+                  <th class="num">Sell price</th>
+                  <th class="num">Profit / unit</th>
+                </tr>
+              </thead>
+              <tbody id="pm-ladder"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Don’t mix up margin and markup</h2>
+            <p>This is one of the easiest mistakes in small business pricing. Adding 30% on top of a \$100 cost gives you a \$130 selling price—that is a <strong>30% markup</strong>, not a 30% margin. Your real profit margin is only <strong>23.1%</strong> (\$30 ÷ \$130).</p>
+            <p>Always include hidden costs in the <strong>Fees / shipping per unit</strong> box—like packaging tape, card processing fees, marketplace commissions, or ad spend per order—so your margin isn't just on paper.</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>What is a healthy profit margin for ecommerce or retail?</summary>
+                <p>It depends on what you sell. Physical goods on competitive marketplaces often sit between 20% and 40%, while direct-to-consumer brands aim for 50% or higher to cover marketing and returns. Digital products usually run much higher.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Can I leave fees at 0?</summary>
+                <p>Yes—just set Fees / shipping per unit to 0 if your product cost already includes everything.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="percentage-calculator.html">Percentage Calculator<small>Quick discounts and % changes</small></a></li>
+              <li><a href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Price your service time properly</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Send clean client PDF invoices</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      let mode = "price";
+
+      function calculate() {
+        const cur = document.getElementById("pm-currency").value;
+        const baseCost = Math.max(0, Number(document.getElementById("pm-cost").value) || 0);
+        const extra = Math.max(0, Number(document.getElementById("pm-extra").value) || 0);
+        const qty = Math.max(1, Math.round(Number(document.getElementById("pm-qty").value) || 1));
+        const totalCost = baseCost + extra;
+
+        let sellPrice = 0;
+        let marginPct = 0;
+
+        if (mode === "price") {
+          sellPrice = Math.max(0, Number(document.getElementById("pm-price").value) || 0);
+          marginPct = sellPrice > 0 ? ((sellPrice - totalCost) / sellPrice) * 100 : 0;
+          document.getElementById("pm-hero-label").textContent = "Profit margin";
+          document.getElementById("pm-main").textContent = marginPct.toFixed(1) + "%";
+          document.getElementById("pm-sub").textContent =
+            "Total cost per unit: " + pk.formatMoney(totalCost, cur) + " · Selling price: " + pk.formatMoney(sellPrice, cur);
+        } else {
+          marginPct = Math.max(1, Math.min(95, Number(document.getElementById("pm-target").value) || 40));
+          sellPrice = totalCost / (1 - marginPct / 100);
+          document.getElementById("pm-hero-label").textContent = "Suggested selling price";
+          document.getElementById("pm-main").textContent = pk.formatMoney(sellPrice, cur);
+          document.getElementById("pm-sub").textContent =
+            "To hit a " + marginPct.toFixed(0) + "% margin on a total cost of " + pk.formatMoney(totalCost, cur) + ".";
+        }
+
+        const profit = sellPrice - totalCost;
+        const markupPct = totalCost > 0 ? (profit / totalCost) * 100 : 0;
+
+        document.getElementById("pm-profit").textContent = pk.formatMoney(profit, cur);
+        document.getElementById("pm-markup").textContent = markupPct.toFixed(1) + "%";
+        document.getElementById("pm-monthly").textContent = pk.formatMoney(profit * qty, cur);
+
+        const targets = [20, 30, 40, 50, 60];
+        document.getElementById("pm-ladder").innerHTML = targets
+          .map(function (m) {
+            const p = totalCost / (1 - m / 100);
+            const prof = p - totalCost;
+            const mk = totalCost > 0 ? (prof / totalCost) * 100 : 0;
+            return (
+              "<tr>" +
+              "<td>" + m + "% margin</td>" +
+              '<td class="num">' + mk.toFixed(1) + "%</td>" +
+              '<td class="num"><strong>' + pk.formatMoney(p, cur) + "</strong></td>" +
+              '<td class="num">' + pk.formatMoney(prof, cur) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      document.querySelectorAll("[data-pm-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mode = btn.getAttribute("data-pm-mode");
+          document.querySelectorAll("[data-pm-mode]").forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.getElementById("pm-price-field").hidden = mode !== "price";
+          document.getElementById("pm-target-field").hidden = mode !== "margin";
+          calculate();
+        });
+      });
+
+      document.querySelectorAll("input, select").forEach(function (el) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>

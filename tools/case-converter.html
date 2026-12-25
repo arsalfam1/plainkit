@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Converter — Title Case, Sentence, UPPER, snake &amp; kebab — PlainKit</title>
+  <meta name="description" content="Change text case instantly: Title Case, Sentence case, UPPERCASE, lowercase, camelCase, snake_case, kebab-case, and URL slugs. Free with one-click copy and download.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/case-converter.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Case Converter",
+        "url": "https://arsalfam1.github.io/plainkit/tools/case-converter.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free online text case converter for writers and developers: Title Case, Sentence case, UPPERCASE, lowercase, camelCase, snake_case, kebab-case, and slugs."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://arsalfam1.github.io/plainkit/" },
+          { "@type": "ListItem", "position": 2, "name": "Case Converter", "item": "https://arsalfam1.github.io/plainkit/tools/case-converter.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Title Case handle small words like 'of' and 'the'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common short words like a, an, and, as, at, by, for, in, of, on, or, the, and to stay lowercase unless they are the first or last word of the headline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is kebab-case used for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kebab-case (lowercase words separated by hyphens) is standard for clean SEO URL slugs, CSS class names, and image filenames like freelance-rate-calculator.html."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Case Converter</span>
+        </nav>
+        <h1>Text Case Converter</h1>
+        <p class="page-intro">Accidentally typed with Caps Lock on, or need a clean URL slug? Paste your text and switch formats in one click.</p>
+      </div>
+
+      <div class="tool-workspace is-single">
+        <section class="panel" aria-label="Case converter">
+          <div class="panel-title">
+            <span id="cc-counts" style="font-weight:500;font-size:0.9rem;color:var(--ink-secondary);">0 words · 0 characters</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="cc-copy">Copy text</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cc-dl">Download .txt</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cc-clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cc-input" class="sr-only">Text to convert</label>
+            <textarea id="cc-input" rows="9" placeholder="Paste or type your text here..."></textarea>
+          </div>
+
+          <div class="form-section-label">Writing formats</div>
+          <div class="case-btn-grid">
+            <button type="button" class="btn btn-secondary btn-sm" data-case="sentence">Sentence case</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="title">Title Case</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="upper">UPPERCASE</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="lower">lowercase</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="capitalize">Capitalize Every Word</button>
+          </div>
+
+          <div class="form-section-label">Code &amp; URL formats</div>
+          <div class="case-btn-grid">
+            <button type="button" class="btn btn-secondary btn-sm" data-case="kebab">kebab-case / URL slug</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="snake">snake_case</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="camel">camelCase</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="pascal">PascalCase</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-case="constant">CONSTANT_CASE</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>When each case makes sense</h2>
+            <ul>
+              <li><strong>Sentence case:</strong> Best for everyday paragraphs, buttons, and modern blog headings.</li>
+              <li><strong>Title Case:</strong> Common for article titles, book names, and YouTube headlines—keeps small connector words lowercase in the middle.</li>
+              <li><strong>kebab-case:</strong> Ideal for SEO-friendly web page URLs and image filenames (e.g., <code>best-running-shoes</code>).</li>
+              <li><strong>snake_case &amp; camelCase:</strong> Standard naming styles for variables in Python, SQL, and JavaScript.</li>
+            </ul>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Does Title Case handle short words properly?</summary>
+                <p>Yes—short words like <em>a, an, and, of, the, in, on, to,</em> and <em>for</em> stay lowercase unless they start or end your line.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is my pasted text stored anywhere?</summary>
+                <p>No. All conversions run inside your browser and vanish when you close the tab.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="word-counter.html">Word Counter<small>Check length, reading time &amp; ease</small></a></li>
+              <li><a href="password-generator.html">Password Generator<small>Strong passwords and passphrases</small></a></li>
+              <li><a href="qr-code-generator.html">QR Code Generator<small>Turn any link into a QR image</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      const input = document.getElementById("cc-input");
+      const counts = document.getElementById("cc-counts");
+      const SMALL = new Set(["a","an","and","as","at","but","by","for","in","nor","of","on","or","per","so","the","to","up","via","yet"]);
+
+      function updateCounts() {
+        const text = input.value;
+        const w = text.trim() ? text.trim().split(/\s+/).length : 0;
+        counts.textContent = w.toLocaleString("en-US") + (w === 1 ? " word" : " words") + " · " + text.length.toLocaleString("en-US") + " characters";
+      }
+
+      function splitTokens(s) {
+        return s
+          .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+          .replace(/[_\-]+/g, " ")
+          .replace(/[^a-zA-Z0-9\s]+/g, "")
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean);
+      }
+
+      function convert(type) {
+        const val = input.value;
+        if (!val.trim()) return;
+        let out = val;
+
+        if (type === "upper") out = val.toUpperCase();
+        else if (type === "lower") out = val.toLowerCase();
+        else if (type === "sentence") {
+          out = val.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w|\n\s*\w)/g, function (m) { return m.toUpperCase(); });
+        } else if (type === "capitalize") {
+          out = val.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        } else if (type === "title") {
+          out = val
+            .split("\n")
+            .map(function (line) {
+              const words = line.toLowerCase().split(/(\s+)/);
+              const realIdx = [];
+              words.forEach(function (w, i) { if (w.trim()) realIdx.push(i); });
+              const first = realIdx[0], last = realIdx[realIdx.length - 1];
+              return words
+                .map(function (w, i) {
+                  if (!w.trim()) return w;
+                  const clean = w.replace(/[^a-z0-9']/g, "");
+                  if (i !== first && i !== last && SMALL.has(clean)) return w;
+                  return w.replace(/^[a-z]/, function (c) { return c.toUpperCase(); });
+                })
+                .join("");
+            })
+            .join("\n");
+        } else {
+          const toks = splitTokens(val);
+          if (type === "kebab") out = toks.join("-");
+          else if (type === "snake") out = toks.join("_");
+          else if (type === "constant") out = toks.join("_").toUpperCase();
+          else if (type === "pascal") out = toks.map(function (t) { return t[0].toUpperCase() + t.slice(1); }).join("");
+          else if (type === "camel") out = toks.map(function (t, i) { return i === 0 ? t : t[0].toUpperCase() + t.slice(1); }).join("");
+        }
+
+        input.value = out;
+        updateCounts();
+      }
+
+      document.querySelectorAll("[data-case]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          convert(btn.getAttribute("data-case"));
+        });
+      });
+
+      input.addEventListener("input", updateCounts);
+
+      document.getElementById("cc-copy").addEventListener("click", function () {
+        if (!input.value) return;
+        pk.copyText(input.value, "Copied converted text");
+      });
+
+      document.getElementById("cc-dl").addEventListener("click", function () {
+        if (!input.value) return;
+        const blob = new Blob([input.value], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "converted-text.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        pk.showToast("Downloaded converted-text.txt");
+      });
+
+      document.getElementById("cc-clear").addEventListener("click", function () {
+        input.value = "";
+        updateCounts();
+        input.focus();
+      });
+
+      updateCounts();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free QR Code Generator (PNG &amp; SVG, Never Expires) — PlainKit</title>
+  <meta name="description" content="Create custom QR codes for links, Wi-Fi passwords, emails, or plain text. Download crisp PNG or SVG files free with no expiry, no watermark, and no signup.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/qr-code-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free QR Code Generator — PlainKit">
+  <meta property="og:description" content="Make static QR codes for URLs, Wi-Fi, and text right in your browser. Download PNG or SVG with zero expiry.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit QR Code Generator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/qr-code-generator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free static QR code generator for links, Wi-Fi networks, email, phone numbers, and text. Exports PNG and SVG locally in your browser."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://arsalfam1.github.io/plainkit/" },
+          { "@type": "ListItem", "position": 2, "name": "QR Code Generator", "item": "https://arsalfam1.github.io/plainkit/tools/qr-code-generator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do these QR codes expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. These are static QR codes, meaning your link or text is stored directly inside the black-and-white pattern. They keep working as long as the link itself works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I download PNG or SVG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick PNG for websites, social posts, WhatsApp, and presentations. Pick SVG if you are sending the file to a print shop for flyers, menus, or business cards because it stays sharp at any size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my Wi-Fi password sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The QR code is generated inside your browser tab, so nothing you type leaves your computer or phone."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>QR Code Generator</span>
+        </nav>
+        <h1>QR Code Generator</h1>
+        <p class="page-intro">Make static QR codes that never expire or ask for a monthly plan. Works for links, Wi-Fi networks, email addresses, and plain text.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <section class="panel" aria-label="QR code content and options">
+          <div class="panel-title"><span>What should it open?</span></div>
+
+          <div class="tab-bar" role="tablist" aria-label="QR code type">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-qr-tab="text">Link / Text</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qr-tab="wifi">Wi-Fi</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qr-tab="email">Email</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qr-tab="phone">Phone</button>
+          </div>
+
+          <div data-qr-pane="text">
+            <div class="field">
+              <label for="qr-text">Website URL or text</label>
+              <textarea id="qr-text" rows="3" placeholder="https://example.com">https://arsalfam1.github.io/plainkit/</textarea>
+            </div>
+          </div>
+
+          <div data-qr-pane="wifi" hidden>
+            <div class="field">
+              <label for="qr-wifi-ssid">Wi-Fi network name (SSID)</label>
+              <input type="text" id="qr-wifi-ssid" placeholder="e.g. Home_WiFi">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="qr-wifi-pass">Password</label>
+                <input type="text" id="qr-wifi-pass" placeholder="Network password">
+              </div>
+              <div class="field">
+                <label for="qr-wifi-type">Security</label>
+                <select id="qr-wifi-type">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (open)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div data-qr-pane="email" hidden>
+            <div class="field">
+              <label for="qr-email-to">Recipient email</label>
+              <input type="email" id="qr-email-to" placeholder="hello@example.com">
+            </div>
+            <div class="field">
+              <label for="qr-email-sub">Subject (optional)</label>
+              <input type="text" id="qr-email-sub" placeholder="Quick question">
+            </div>
+          </div>
+
+          <div data-qr-pane="phone" hidden>
+            <div class="field">
+              <label for="qr-phone">Phone number</label>
+              <input type="text" id="qr-phone" placeholder="+1 555 010 9999">
+            </div>
+          </div>
+
+          <div class="form-section-label">Look &amp; download size</div>
+          <div class="field-grid-3">
+            <div class="field">
+              <label for="qr-fg">Code color</label>
+              <div class="color-pair">
+                <input type="color" id="qr-fg" value="#1A1A18">
+                <span class="mono" style="font-size:0.84rem;color:var(--ink-secondary);" id="qr-fg-hex">#1A1A18</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qr-bg">Background</label>
+              <div class="color-pair">
+                <input type="color" id="qr-bg" value="#FFFFFF">
+                <span class="mono" style="font-size:0.84rem;color:var(--ink-secondary);" id="qr-bg-hex">#FFFFFF</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qr-size">PNG size (px)</label>
+              <select id="qr-size">
+                <option value="512">512 × 512</option>
+                <option value="1024" selected>1024 × 1024</option>
+                <option value="2048">2048 × 2048</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <label for="qr-ec">Error correction</label>
+            <select id="qr-ec">
+              <option value="L">Low (7%) — smallest pattern</option>
+              <option value="M" selected>Medium (15%) — best default</option>
+              <option value="Q">High (25%) — better for printed menus</option>
+              <option value="H">Max (30%) — survives minor scuffs</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="QR code preview">
+          <div class="panel-title"><span>Preview</span></div>
+
+          <div class="qr-stage" id="qr-stage">
+            <canvas id="qr-canvas" width="260" height="260" aria-label="Generated QR code"></canvas>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="qr-dl-png">Download PNG</button>
+            <button type="button" class="btn btn-secondary" id="qr-dl-svg">Download SVG</button>
+          </div>
+
+          <p id="qr-status" style="font-size:0.84rem;color:var(--ink-muted);margin-top:12px;margin-bottom:0;" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Quick tips so your QR code always scans</h2>
+            <p>A lot of printed flyers end up with QR codes that phones struggle to read. Three simple checks save you a reprint:</p>
+            <ul>
+              <li><strong>Keep high contrast.</strong> Dark code on a light background scans fastest. Avoid pale yellow, neon colors, or putting a dark background behind a light code.</li>
+              <li><strong>Leave a white border.</strong> Phone cameras look for empty space around the square. This tool builds that border into both PNG and SVG downloads automatically.</li>
+              <li><strong>Test it on two phones first.</strong> Before printing 500 menus or business cards, scan the downloaded image from arm’s length on both an iPhone and an Android phone if you can.</li>
+            </ul>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Do these QR codes expire?</summary>
+                <p>No. Unlike trial-based QR generators that redirect through their own server and stop working after 14 days, these encode your link or Wi-Fi details directly inside the image.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Should I download PNG or SVG?</summary>
+                <p>Use <strong>PNG</strong> for screens, websites, WhatsApp, and slide decks. Use <strong>SVG</strong> for printed flyers, posters, and packaging—a print shop can scale it as big as a billboard without any blur.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is my Wi-Fi password uploaded anywhere?</summary>
+                <p>No. Everything runs right inside your browser tab.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="password-generator.html">Password Generator<small>Create strong Wi-Fi or account passwords</small></a></li>
+              <li><a href="image-compressor.html">Image Compressor<small>Shrink images before sharing online</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Make clean client PDF invoices</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/qrcode.js"></script>
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      let mode = "text";
+
+      const tabBtns = document.querySelectorAll("[data-qr-tab]");
+      const panes = document.querySelectorAll("[data-qr-pane]");
+      const canvas = document.getElementById("qr-canvas");
+      const statusEl = document.getElementById("qr-status");
+      const fgEl = document.getElementById("qr-fg");
+      const bgEl = document.getElementById("qr-bg");
+      const sizeEl = document.getElementById("qr-size");
+      const ecEl = document.getElementById("qr-ec");
+
+      function escapeWifi(s) {
+        return String(s || "").replace(/([\\;,:"])/g, "\\$1");
+      }
+
+      function getPayload() {
+        if (mode === "wifi") {
+          const ssid = document.getElementById("qr-wifi-ssid").value.trim();
+          const pass = document.getElementById("qr-wifi-pass").value;
+          const type = document.getElementById("qr-wifi-type").value;
+          if (!ssid) return "";
+          return "WIFI:T:" + type + ";S:" + escapeWifi(ssid) + ";P:" + (type === "nopass" ? "" : escapeWifi(pass)) + ";;";
+        }
+        if (mode === "email") {
+          const to = document.getElementById("qr-email-to").value.trim();
+          const sub = document.getElementById("qr-email-sub").value.trim();
+          if (!to) return "";
+          return "mailto:" + to + (sub ? "?subject=" + encodeURIComponent(sub) : "");
+        }
+        if (mode === "phone") {
+          const ph = document.getElementById("qr-phone").value.replace(/\s+/g, "").trim();
+          return ph ? "tel:" + ph : "";
+        }
+        return document.getElementById("qr-text").value.trim();
+      }
+
+      function buildQr(payload) {
+        const qr = window.qrcode(0, ecEl.value || "M");
+        qr.addData(payload);
+        qr.make();
+        return qr;
+      }
+
+      function drawToCanvas(qr, targetCanvas, pixelSize, fg, bg) {
+        const count = qr.getModuleCount();
+        const margin = 4;
+        const totalModules = count + margin * 2;
+        const scale = Math.max(2, Math.floor(pixelSize / totalModules));
+        const finalSize = totalModules * scale;
+
+        targetCanvas.width = finalSize;
+        targetCanvas.height = finalSize;
+        const ctx = targetCanvas.getContext("2d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, finalSize, finalSize);
+        ctx.fillStyle = fg;
+
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect((c + margin) * scale, (r + margin) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      function buildSvg(qr, fg, bg) {
+        const count = qr.getModuleCount();
+        const margin = 4;
+        const total = count + margin * 2;
+        const rects = [];
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              rects.push('<rect x="' + (c + margin) + '" y="' + (r + margin) + '" width="1" height="1"/>');
+            }
+          }
+        }
+        return (
+          '<?xml version="1.0" encoding="UTF-8"?>' +
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + total + '" shape-rendering="crispEdges">' +
+          '<rect width="' + total + '" height="' + total + '" fill="' + bg + '"/>' +
+          '<g fill="' + fg + '">' + rects.join("") + "</g></svg>"
+        );
+      }
+
+      function render() {
+        document.getElementById("qr-fg-hex").textContent = fgEl.value.toUpperCase();
+        document.getElementById("qr-bg-hex").textContent = bgEl.value.toUpperCase();
+
+        const payload = getPayload();
+        const dlPng = document.getElementById("qr-dl-png");
+        const dlSvg = document.getElementById("qr-dl-svg");
+
+        if (!payload) {
+          const ctx = canvas.getContext("2d");
+          canvas.width = 240;
+          canvas.height = 240;
+          ctx.fillStyle = "#efede7";
+          ctx.fillRect(0, 0, 240, 240);
+          statusEl.textContent = "Enter a link, Wi-Fi name, or text on the left to generate your code.";
+          dlPng.disabled = true;
+          dlSvg.disabled = true;
+          return;
+        }
+
+        try {
+          const qr = buildQr(payload);
+          drawToCanvas(qr, canvas, 260, fgEl.value, bgEl.value);
+          canvas.style.width = "240px";
+          canvas.style.height = "240px";
+          dlPng.disabled = false;
+          dlSvg.disabled = false;
+          statusEl.textContent = "Static QR ready (" + qr.getModuleCount() + "×" + qr.getModuleCount() + " grid · " + payload.length + " characters).";
+        } catch (err) {
+          dlPng.disabled = true;
+          dlSvg.disabled = true;
+          statusEl.textContent = "That text is too long for this error-correction level. Shorten it or switch to Low (7%).";
+        }
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mode = btn.getAttribute("data-qr-tab");
+          tabBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          panes.forEach(function (p) {
+            p.hidden = p.getAttribute("data-qr-pane") !== mode;
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll("input, textarea, select").forEach(function (el) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("qr-dl-png").addEventListener("click", function () {
+        const payload = getPayload();
+        if (!payload) return;
+        const qr = buildQr(payload);
+        const off = document.createElement("canvas");
+        const sz = Number(sizeEl.value) || 1024;
+        drawToCanvas(qr, off, sz, fgEl.value, bgEl.value);
+        const a = document.createElement("a");
+        a.href = off.toDataURL("image/png");
+        a.download = "plainkit-qr-" + mode + ".png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        pk.showToast("Downloaded PNG");
+      });
+
+      document.getElementById("qr-dl-svg").addEventListener("click", function () {
+        const payload = getPayload();
+        if (!payload) return;
+        const qr = buildQr(payload);
+        const svgText = buildSvg(qr, fgEl.value, bgEl.value);
+        const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "plainkit-qr-" + mode + ".svg";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        pk.showToast("Downloaded SVG");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
