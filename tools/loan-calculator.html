@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan &amp; Mortgage Payment Calculator (with Extra Payments) — PlainKit</title>
+  <meta name="description" content="Calculate monthly loan, car, or mortgage payments, total interest, and payoff date. Test extra monthly payments to see how much interest and time you save.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/loan-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Loan and Mortgage Calculator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/loan-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free loan and mortgage calculator with extra payment savings, amortization schedule, and CSV export."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do extra monthly payments save so much interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every extra dollar goes straight toward your remaining principal balance, so the bank charges interest on a smaller balance every month after that. Small extra payments early in the loan make the biggest difference."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this include property tax or insurance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, this shows principal and interest only so you can see the true loan cost. If you have a mortgage, add your monthly tax, insurance, or HOA estimates on top."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Loan &amp; Mortgage Calculator</span>
+        </nav>
+        <h1>Loan &amp; Mortgage Calculator</h1>
+        <p class="page-intro">Check your monthly payment, total interest cost, and how fast extra payments clear the balance.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <section class="panel" aria-label="Loan details">
+          <div class="panel-title"><span>Loan details</span></div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="ln-currency">Currency</label>
+              <select id="ln-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="PKR">PKR (₨)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ln-amount">Loan amount</label>
+              <input type="number" id="ln-amount" min="100" step="1000" value="25000">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="ln-rate">Annual interest rate (%)</label>
+              <div class="input-suffix">
+                <input type="number" id="ln-rate" min="0" max="60" step="0.05" value="6.5">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ln-years">Term (years)</label>
+              <input type="number" id="ln-years" min="1" max="40" step="1" value="5">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:16px;">
+            <label for="ln-extra">Extra monthly payment <span class="label-hint">optional</span></label>
+            <input type="number" id="ln-extra" min="0" step="25" value="0">
+            <span class="label-hint">Check how much sooner you finish and how much interest you skip.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Loan breakdown" aria-live="polite">
+          <div class="panel-title">
+            <span>Payment summary</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="ln-csv">Export CSV</button>
+          </div>
+
+          <div class="result-hero">
+            <div class="result-label">Monthly payment (principal &amp; interest)</div>
+            <div class="result-big" id="ln-payment">$0.00</div>
+            <div class="result-sub" id="ln-payoff-sub">Paid off in 60 months.</div>
+          </div>
+
+          <div class="savings-callout" id="ln-savings" hidden></div>
+
+          <div class="stat-grid-3">
+            <div class="stat-box">
+              <div class="stat-name">Loan principal</div>
+              <div class="stat-val" id="ln-principal">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Total interest</div>
+              <div class="stat-val" id="ln-interest">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Total repaid</div>
+              <div class="stat-val" id="ln-total">$0</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div style="font-size:0.875rem;font-weight:600;color:var(--ink);">Principal vs. interest</div>
+            <div class="stack-bar" role="img" aria-label="Share of principal vs interest in total repayment">
+              <div class="stack-seg" id="ln-bar-p" style="background:#0F6B57;width:80%"></div>
+              <div class="stack-seg" id="ln-bar-i" style="background:#B45309;width:20%"></div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#0F6B57"></span>Principal: <strong class="mono" id="ln-leg-p">80%</strong></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#B45309"></span>Interest: <strong class="mono" id="ln-leg-i">20%</strong></span>
+            </div>
+          </div>
+
+          <details class="schedule-toggle">
+            <summary>Show monthly amortization schedule</summary>
+            <div class="table-scroll" style="max-height:300px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th class="num">Payment</th>
+                    <th class="num">Principal</th>
+                    <th class="num">Interest</th>
+                    <th class="num">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="ln-table-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Reading a loan schedule</h2>
+            <p>With a standard fixed-rate loan, your monthly bill stays the same—but the split inside it changes every month. Early on, a larger slice pays interest. Toward the end, almost every dollar chips away at what you actually borrowed.</p>
+            <p>Before paying extra toward a loan, check whether your lender charges an early-repayment penalty and make sure extra money is applied to <strong>principal</strong> rather than next month's bill.</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Does this work for car loans and personal loans too?</summary>
+                <p>Yes. Any standard fixed-rate installment loan uses the same formula—just change the amount, rate, and years.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Why might my bank's quote be slightly different?</summary>
+                <p>Banks sometimes add processing fees, insurance, or daily compounding differences. Always compare with the final written schedule from your lender before signing.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="compound-interest-calculator.html">Compound Interest Calculator<small>Compare saving vs. paying down debt</small></a></li>
+              <li><a href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Plan income around expenses</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Create client PDF invoices</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      const ids = ["ln-currency", "ln-amount", "ln-rate", "ln-years", "ln-extra"];
+      const els = {};
+      ids.forEach(function (id) { els[id] = document.getElementById(id); });
+
+      let lastSchedule = [];
+
+      function simulate(principal, monthlyRate, basePayment, extra) {
+        let balance = principal;
+        let totalInterest = 0;
+        let month = 0;
+        const schedule = [];
+        const maxMonths = 1200;
+
+        while (balance > 0.005 && month < maxMonths) {
+          month++;
+          const interest = balance * monthlyRate;
+          let payment = basePayment + extra;
+          let principalPaid = payment - interest;
+
+          if (principalPaid >= balance) {
+            principalPaid = balance;
+            payment = principalPaid + interest;
+          }
+
+          balance = Math.max(0, balance - principalPaid);
+          totalInterest += interest;
+          schedule.push({
+            month: month,
+            payment: payment,
+            principal: principalPaid,
+            interest: interest,
+            balance: balance,
+          });
+        }
+        return { months: month, totalInterest: totalInterest, schedule: schedule };
+      }
+
+      function formatMonths(m) {
+        const y = Math.floor(m / 12);
+        const rem = m % 12;
+        if (y === 0) return rem + (rem === 1 ? " month" : " months");
+        if (rem === 0) return y + (y === 1 ? " year" : " years");
+        return y + (y === 1 ? " yr " : " yrs ") + rem + " mo";
+      }
+
+      function calculate() {
+        const cur = els["ln-currency"].value;
+        const principal = Math.max(0, Number(els["ln-amount"].value) || 0);
+        const annualRate = Math.max(0, Number(els["ln-rate"].value) || 0) / 100;
+        const years = Math.max(1, Math.min(40, Number(els["ln-years"].value) || 1));
+        const extra = Math.max(0, Number(els["ln-extra"].value) || 0);
+
+        const n = Math.round(years * 12);
+        const r = annualRate / 12;
+
+        const basePayment = r === 0
+          ? principal / n
+          : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+        const baseline = simulate(principal, r, basePayment, 0);
+        const actual = extra > 0 ? simulate(principal, r, basePayment, extra) : baseline;
+        lastSchedule = actual.schedule;
+
+        const totalRepaid = principal + actual.totalInterest;
+        document.getElementById("ln-payment").textContent = pk.formatMoney(basePayment + extra, cur);
+        document.getElementById("ln-payoff-sub").textContent =
+          (extra > 0 ? "Base payment " + pk.formatMoney(basePayment, cur) + " + " + pk.formatMoney(extra, cur) + " extra. " : "") +
+          "Paid off in " + formatMonths(actual.months) + " (" + actual.months + " payments).";
+
+        document.getElementById("ln-principal").textContent = pk.formatMoney(principal, cur);
+        document.getElementById("ln-interest").textContent = pk.formatMoney(actual.totalInterest, cur);
+        document.getElementById("ln-total").textContent = pk.formatMoney(totalRepaid, cur);
+
+        const savingsEl = document.getElementById("ln-savings");
+        if (extra > 0 && baseline.months > actual.months) {
+          const savedInt = Math.max(0, baseline.totalInterest - actual.totalInterest);
+          const savedMo = baseline.months - actual.months;
+          savingsEl.hidden = false;
+          savingsEl.innerHTML =
+            "Adding <strong>" + pk.formatMoney(extra, cur) + "/mo</strong> saves you <strong>" +
+            pk.formatMoney(savedInt, cur) + "</strong> in interest and finishes <strong>" +
+            formatMonths(savedMo) + "</strong> earlier.";
+        } else {
+          savingsEl.hidden = true;
+        }
+
+        const pPct = totalRepaid > 0 ? (principal / totalRepaid) * 100 : 100;
+        const iPct = Math.max(0, 100 - pPct);
+        document.getElementById("ln-bar-p").style.width = pPct.toFixed(1) + "%";
+        document.getElementById("ln-bar-i").style.width = iPct.toFixed(1) + "%";
+        document.getElementById("ln-leg-p").textContent = Math.round(pPct) + "%";
+        document.getElementById("ln-leg-i").textContent = Math.round(iPct) + "%";
+
+        const tbody = document.getElementById("ln-table-body");
+        tbody.innerHTML = actual.schedule
+          .slice(0, 480)
+          .map(function (row) {
+            return (
+              "<tr>" +
+              "<td>" + row.month + "</td>" +
+              '<td class="num">' + pk.formatMoney(row.payment, cur) + "</td>" +
+              '<td class="num">' + pk.formatMoney(row.principal, cur) + "</td>" +
+              '<td class="num">' + pk.formatMoney(row.interest, cur) + "</td>" +
+              '<td class="num">' + pk.formatMoney(row.balance, cur) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      document.getElementById("ln-csv").addEventListener("click", function () {
+        const rows = [["Month", "Payment", "Principal", "Interest", "Remaining Balance"]];
+        lastSchedule.forEach(function (r) {
+          rows.push([r.month, r.payment.toFixed(2), r.principal.toFixed(2), r.interest.toFixed(2), r.balance.toFixed(2)]);
+        });
+        pk.downloadCsv("loan-amortization-schedule.csv", rows);
+      });
+
+      ids.forEach(function (id) {
+        els[id].addEventListener("input", calculate);
+        els[id].addEventListener("change", calculate);
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>

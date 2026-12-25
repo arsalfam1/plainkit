@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Rate Calculator (Hourly, Day &amp; Project Rate) — PlainKit</title>
+  <meta name="description" content="Work out what to charge as a freelancer after taxes, software expenses, unpaid holidays, and non-billable admin hours. Free, instant hourly and day-rate breakdown.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/freelance-rate-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Freelance Rate Calculator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/freelance-rate-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Calculate realistic hourly, daily, and weekly freelance rates accounting for taxes, business costs, time off, and billable utilization."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can't I just divide my salary goal by 2,080 hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because salaried employees get paid during vacations, sick days, and slow afternoons. As a freelancer, part of your week goes to emails, proposals, invoicing, and chasing leads—hours nobody pays you for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a realistic billable percentage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most solo freelancers end up billing around 60% to 70% of their working hours. The rest goes to client calls, admin, marketing, and revisions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Freelance Rate Calculator</span>
+        </nav>
+        <h1>Freelance Rate Calculator</h1>
+        <p class="page-intro">Don't guess an hourly number and hope it covers the bills. Plug in what you want to take home and see what you actually need to quote.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <section class="panel" aria-label="Rate inputs">
+          <div class="panel-title"><span>Your numbers</span></div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="fr-currency">Currency</label>
+              <select id="fr-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="PKR">PKR (₨)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fr-income">Desired yearly take-home</label>
+              <input type="number" id="fr-income" min="0" step="500" value="50000">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="fr-expenses">Yearly business expenses</label>
+              <input type="number" id="fr-expenses" min="0" step="100" value="4800">
+              <span class="label-hint">Software, laptop, internet, fees</span>
+            </div>
+            <div class="field">
+              <label for="fr-tax">Estimated tax rate (%)</label>
+              <div class="input-suffix">
+                <input type="number" id="fr-tax" min="0" max="60" step="1" value="20">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-label">Your schedule</div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fr-hours">Hours worked per week</label>
+              <input type="number" id="fr-hours" min="1" max="80" step="1" value="38">
+            </div>
+            <div class="field">
+              <label for="fr-off">Weeks off per year <span class="label-hint">holidays + sick</span></label>
+              <input type="number" id="fr-off" min="0" max="40" step="1" value="4">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <label for="fr-billable">
+              <span>Billable share of your work week</span>
+              <span class="mono" id="fr-billable-out">65%</span>
+            </label>
+            <input type="range" id="fr-billable" min="25" max="95" step="5" value="65">
+            <span class="label-hint">The rest goes to proposals, emails, invoicing, and learning. Most freelancers sit around 60–70%.</span>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <label for="fr-buffer">Safety buffer for dry spells <span class="label-hint">optional</span></label>
+            <div class="input-suffix">
+              <input type="number" id="fr-buffer" min="0" max="50" step="1" value="10">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Calculated rate" aria-live="polite">
+          <div class="panel-title"><span>Minimum rate to hit your goal</span></div>
+
+          <div class="result-hero">
+            <div class="result-label">Target hourly rate</div>
+            <div class="result-big" id="fr-hourly">$0.00</div>
+            <div class="result-sub" id="fr-hourly-sub">Based on 0 billable hours per year.</div>
+          </div>
+
+          <div class="stat-grid-3">
+            <div class="stat-box">
+              <div class="stat-name">Day rate (7 hrs)</div>
+              <div class="stat-val" id="fr-daily">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Weekly target</div>
+              <div class="stat-val" id="fr-weekly">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Gross revenue / yr</div>
+              <div class="stat-val" id="fr-gross">$0</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div style="font-size:0.875rem;font-weight:600;color:var(--ink);">Where every dollar you bill goes</div>
+            <div class="stack-bar" role="img" aria-label="Breakdown of gross freelance revenue">
+              <div class="stack-seg" id="bar-takehome" style="background:#0F6B57;width:65%"></div>
+              <div class="stack-seg" id="bar-tax" style="background:#B45309;width:20%"></div>
+              <div class="stack-seg" id="bar-exp" style="background:#5F6B68;width:8%"></div>
+              <div class="stack-seg" id="bar-buf" style="background:#C8C4B8;width:7%"></div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#0F6B57"></span>Take-home: <strong class="mono" id="leg-takehome">$0</strong></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#B45309"></span>Taxes: <strong class="mono" id="leg-tax">$0</strong></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#5F6B68"></span>Expenses: <strong class="mono" id="leg-exp">$0</strong></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#C8C4B8"></span>Buffer: <strong class="mono" id="leg-buf">$0</strong></span>
+            </div>
+          </div>
+
+          <div class="savings-callout" style="margin-top:18px;margin-bottom:0;" id="fr-project-hint">
+            For a 20-hour project, quote around <strong>$0</strong>.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>How this estimate works</h2>
+            <p>A lot of new freelancers take the salary they want, divide it by 2,080 (40 hours × 52 weeks), and call that their rate. Within three months, they wonder why they're working weekends and still short on cash.</p>
+            <p>Three hidden costs eat into that number:</p>
+            <ul>
+              <li><strong>Non-billable hours:</strong> Answering leads, scoping projects, chasing invoices, and fixing laptop issues don't show up on a client bill.</li>
+              <li><strong>Unpaid time off:</strong> Sick days and public holidays come out of your own pocket.</li>
+              <li><strong>Tools and taxes:</strong> Software subscriptions, accounting fees, hardware replacements, and self-employment taxes all have to be paid from gross revenue first.</li>
+            </ul>
+            <p>Treat the hourly figure above as your <strong>floor</strong>—not your ceiling. If clients keep saying yes without blinking, your rate can usually go higher.</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Should I bill hourly or by project?</summary>
+                <p>Use this calculator either way. If you prefer flat project fees, multiply your target hourly rate by an honest hour estimate, then add 15–20% padding for scope drift and extra feedback rounds.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What tax percentage should I enter?</summary>
+                <p>That depends entirely on your country and tax bracket—for example, self-employed workers in the US often set aside 25–30%, while registered IT exporters in Pakistan pay much lower withholding rates. Check with a local accountant to plug in the right figure.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="invoice-generator.html">Invoice Generator<small>Turn that rate into a clean PDF</small></a></li>
+              <li><a href="compound-interest-calculator.html">Compound Interest Calculator<small>Plan savings from your income</small></a></li>
+              <li><a href="loan-calculator.html">Loan &amp; Mortgage Calculator<small>Check monthly repayments</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      const ids = ["fr-currency", "fr-income", "fr-expenses", "fr-tax", "fr-hours", "fr-off", "fr-billable", "fr-buffer"];
+      const els = {};
+      ids.forEach(function (id) { els[id] = document.getElementById(id); });
+
+      function calculate() {
+        const cur = els["fr-currency"].value;
+        const income = Math.max(0, Number(els["fr-income"].value) || 0);
+        const expenses = Math.max(0, Number(els["fr-expenses"].value) || 0);
+        const taxPct = Math.max(0, Math.min(80, Number(els["fr-tax"].value) || 0)) / 100;
+        const hoursPerWeek = Math.max(1, Number(els["fr-hours"].value) || 1);
+        const weeksOff = Math.max(0, Math.min(51, Number(els["fr-off"].value) || 0));
+        const billablePct = Math.max(10, Math.min(100, Number(els["fr-billable"].value) || 65)) / 100;
+        const bufferPct = Math.max(0, Math.min(100, Number(els["fr-buffer"].value) || 0)) / 100;
+
+        document.getElementById("fr-billable-out").textContent = Math.round(billablePct * 100) + "%";
+
+        const workingWeeks = Math.max(1, 52 - weeksOff);
+        const totalBillableHours = workingWeeks * hoursPerWeek * billablePct;
+
+        const preTaxNeeded = income / Math.max(0.1, 1 - taxPct);
+        const taxAmount = preTaxNeeded - income;
+        const baseGross = preTaxNeeded + expenses;
+        const bufferAmount = baseGross * bufferPct;
+        const grossTotal = baseGross + bufferAmount;
+
+        const hourly = grossTotal / totalBillableHours;
+        const daily = hourly * 7;
+        const weekly = grossTotal / workingWeeks;
+
+        document.getElementById("fr-hourly").textContent = pk.formatMoney(hourly, cur);
+        document.getElementById("fr-hourly-sub").textContent =
+          "Based on " + Math.round(totalBillableHours).toLocaleString("en-US") + " billable hours across " + workingWeeks + " working weeks.";
+        document.getElementById("fr-daily").textContent = pk.formatMoney(daily, cur);
+        document.getElementById("fr-weekly").textContent = pk.formatMoney(weekly, cur);
+        document.getElementById("fr-gross").textContent = pk.formatMoney(grossTotal, cur);
+
+        const safeGross = Math.max(1, grossTotal);
+        document.getElementById("bar-takehome").style.width = ((income / safeGross) * 100).toFixed(1) + "%";
+        document.getElementById("bar-tax").style.width = ((taxAmount / safeGross) * 100).toFixed(1) + "%";
+        document.getElementById("bar-exp").style.width = ((expenses / safeGross) * 100).toFixed(1) + "%";
+        document.getElementById("bar-buf").style.width = ((bufferAmount / safeGross) * 100).toFixed(1) + "%";
+
+        document.getElementById("leg-takehome").textContent = pk.formatMoney(income, cur);
+        document.getElementById("leg-tax").textContent = pk.formatMoney(taxAmount, cur);
+        document.getElementById("leg-exp").textContent = pk.formatMoney(expenses, cur);
+        document.getElementById("leg-buf").textContent = pk.formatMoney(bufferAmount, cur);
+
+        const projectQuote = hourly * 20;
+        document.getElementById("fr-project-hint").innerHTML =
+          "Quick check: for a typical <strong>20-hour project</strong>, your minimum quote should be around <strong>" +
+          pk.formatMoney(projectQuote, cur) +
+          "</strong> (plus a cushion if revisions aren’t capped).";
+      }
+
+      ids.forEach(function (id) {
+        els[id].addEventListener("input", calculate);
+        els[id].addEventListener("change", calculate);
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>

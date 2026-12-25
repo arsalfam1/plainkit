@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Counter, Reading Time &amp; Readability Checker — PlainKit</title>
+  <meta name="description" content="Count words, characters, sentences, and paragraphs live. Check reading and speaking time, readability score, repeated words, and clean up extra spaces.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/word-counter.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Word Counter",
+        "url": "https://arsalfam1.github.io/plainkit/tools/word-counter.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free live word counter, character counter, reading time estimator, readability check, and text cleanup tool."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is reading time calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reading time uses about 230 words per minute, which is close to how fast most adults skim a blog post or article. Speaking time uses 135 words per minute for a natural presentation pace."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my draft saved or sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your text stays right inside this tab and is never sent anywhere. Close the page and it is gone."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Word Counter</span>
+        </nav>
+        <h1>Word Counter &amp; Readability</h1>
+        <p class="page-intro">Paste an essay, email, or blog draft to check word count, reading time, sentence length, and words you might be repeating too often.</p>
+      </div>
+
+      <div class="tool-workspace is-wide-left">
+        <section class="panel" aria-label="Text editor">
+          <div class="panel-title">
+            <span>Your text</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="wc-copy">Copy</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="wc-clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wc-input" class="sr-only">Enter or paste text</label>
+            <textarea id="wc-input" rows="13" placeholder="Start typing or paste your draft here..."></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <span style="font-size:0.8125rem;color:var(--ink-muted);font-weight:600;">Quick fixes:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="wc-trim">Clean extra spaces</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="wc-lines">Remove blank lines</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="wc-sentence">Sentence case</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="wc-lower">lowercase</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Text stats" aria-live="polite">
+          <div class="panel-title"><span>Live stats</span></div>
+
+          <div class="result-hero">
+            <div class="result-label">Words</div>
+            <div class="result-big" id="wc-words">0</div>
+            <div class="result-sub" id="wc-times">0 sec read · 0 sec speaking</div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-name">Characters (with spaces)</div>
+              <div class="stat-val" id="wc-chars">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Characters (no spaces)</div>
+              <div class="stat-val" id="wc-chars-nospace">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Sentences</div>
+              <div class="stat-val" id="wc-sentences">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Paragraphs</div>
+              <div class="stat-val" id="wc-paragraphs">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Avg. sentence length</div>
+              <div class="stat-val" id="wc-avg-sent">0 words</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Reading ease</div>
+              <div class="stat-val" id="wc-ease">—</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.875rem;font-weight:600;color:var(--ink);margin-bottom:8px;">Most repeated words</div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Word</th>
+                  <th class="num">Count</th>
+                  <th class="num">Share</th>
+                </tr>
+              </thead>
+              <tbody id="wc-top-words">
+                <tr><td colspan="3" style="color:var(--ink-muted);text-align:center;">Type a few sentences to see repeated words.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Quick notes on writing clearer drafts</h2>
+            <p>You don't need a perfect score to write well. A few easy signals catch most clunky paragraphs before you publish:</p>
+            <ul>
+              <li><strong>Average sentence length over 22–25 words?</strong> Break a couple of long sentences in half. People skim on phones.</li>
+              <li><strong>Same word popping up 6 times?</strong> Check the repeated words table above—common filler words like "really," "just," or "also" are ignored so real habits stand out.</li>
+              <li><strong>Target lengths for common spots:</strong> Google meta descriptions fit best around 140–160 characters; LinkedIn hooks cut off near 140–210 characters.</li>
+            </ul>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>How is the reading ease score calculated?</summary>
+                <p>It uses the standard Flesch Reading Ease formula based on average sentence length and rough syllable counts. Anything above 60 reads easily for most general audiences; under 40 tends to feel dense or academic.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is my draft saved or sent to a server?</summary>
+                <p>No. Everything runs inside your browser tab, so private emails or unpublished articles never leave your device.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="image-compressor.html">Image Compressor<small>Shrink blog images before uploading</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Bill clients for writing work</small></a></li>
+              <li><a href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Check what to charge per word or hour</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      const input = document.getElementById("wc-input");
+
+      const STOP_WORDS = new Set([
+        "the","and","for","that","this","with","you","your","are","was","were","have","has","had",
+        "not","but","from","they","will","would","could","should","about","into","more","than",
+        "then","them","there","their","what","when","where","which","while","who","how","why",
+        "can","all","any","some","one","two","out","just","also","very","really","been","being",
+        "its","it's","don't","our","his","her","she","him","because","over","under","after","before"
+      ]);
+
+      function countSyllables(word) {
+        let w = word.toLowerCase().replace(/[^a-z]/g, "");
+        if (!w) return 0;
+        if (w.length <= 3) return 1;
+        w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "");
+        w = w.replace(/^y/, "");
+        const matches = w.match(/[aeiouy]{1,2}/g);
+        return matches ? Math.max(1, matches.length) : 1;
+      }
+
+      function formatDuration(minutesFloat) {
+        const secs = Math.round(minutesFloat * 60);
+        if (secs < 60) return secs + " sec";
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return s > 0 ? m + " min " + s + " sec" : m + " min";
+      }
+
+      function easeLabel(score) {
+        if (score >= 70) return Math.round(score) + " (Easy)";
+        if (score >= 55) return Math.round(score) + " (Plain)";
+        if (score >= 35) return Math.round(score) + " (Dense)";
+        return Math.round(score) + " (Hard)";
+      }
+
+      function analyze() {
+        const text = input.value;
+        const trimmed = text.trim();
+        const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+        const wordCount = words.length;
+        const chars = text.length;
+        const charsNoSpace = text.replace(/\s/g, "").length;
+        const sentences = trimmed ? trimmed.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; }) : [];
+        const sentenceCount = Math.max(wordCount > 0 ? 1 : 0, sentences.length);
+        const paragraphs = trimmed ? trimmed.split(/\n\s*\n+/).filter(function (p) { return p.trim().length > 0; }) : [];
+
+        document.getElementById("wc-words").textContent = wordCount.toLocaleString("en-US");
+        document.getElementById("wc-chars").textContent = chars.toLocaleString("en-US");
+        document.getElementById("wc-chars-nospace").textContent = charsNoSpace.toLocaleString("en-US");
+        document.getElementById("wc-sentences").textContent = sentenceCount.toLocaleString("en-US");
+        document.getElementById("wc-paragraphs").textContent = paragraphs.length.toLocaleString("en-US");
+
+        const readTime = formatDuration(wordCount / 230);
+        const speakTime = formatDuration(wordCount / 135);
+        document.getElementById("wc-times").textContent = readTime + " read · " + speakTime + " speaking";
+
+        if (wordCount > 0) {
+          const avgSent = wordCount / sentenceCount;
+          document.getElementById("wc-avg-sent").textContent = avgSent.toFixed(1) + " words";
+          let syllables = 0;
+          words.forEach(function (w) { syllables += countSyllables(w); });
+          const flesch = Math.max(0, Math.min(100, 206.835 - 1.015 * avgSent - 84.6 * (syllables / wordCount)));
+          document.getElementById("wc-ease").textContent = wordCount >= 10 ? easeLabel(flesch) : "Too short";
+        } else {
+          document.getElementById("wc-avg-sent").textContent = "0 words";
+          document.getElementById("wc-ease").textContent = "—";
+        }
+
+        // Top words
+        const freq = {};
+        words.forEach(function (w) {
+          const clean = w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+          if (clean.length < 3 || STOP_WORDS.has(clean)) return;
+          freq[clean] = (freq[clean] || 0) + 1;
+        });
+
+        const top = Object.keys(freq)
+          .map(function (k) { return { word: k, count: freq[k] }; })
+          .sort(function (a, b) { return b.count - a.count; })
+          .slice(0, 6);
+
+        const tbody = document.getElementById("wc-top-words");
+        if (top.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="color:var(--ink-muted);text-align:center;">Type a few sentences to see repeated words.</td></tr>';
+        } else {
+          tbody.innerHTML = top
+            .map(function (item) {
+              const share = ((item.count / Math.max(1, wordCount)) * 100).toFixed(1) + "%";
+              return (
+                "<tr>" +
+                "<td>" + pk.escapeHtml(item.word) + "</td>" +
+                '<td class="num">' + item.count + "</td>" +
+                '<td class="num">' + share + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+        }
+      }
+
+      input.addEventListener("input", analyze);
+
+      document.getElementById("wc-copy").addEventListener("click", function () {
+        if (!input.value) return;
+        pk.copyText(input.value, "Text copied");
+      });
+
+      document.getElementById("wc-clear").addEventListener("click", function () {
+        input.value = "";
+        analyze();
+        input.focus();
+      });
+
+      document.getElementById("wc-trim").addEventListener("click", function () {
+        input.value = input.value.replace(/[ \t]{2,}/g, " ").replace(/ +\n/g, "\n").trim();
+        analyze();
+        pk.showToast("Extra spaces removed");
+      });
+
+      document.getElementById("wc-lines").addEventListener("click", function () {
+        input.value = input.value.replace(/\n\s*\n+/g, "\n");
+        analyze();
+        pk.showToast("Blank lines removed");
+      });
+
+      document.getElementById("wc-sentence").addEventListener("click", function () {
+        input.value = input.value
+          .toLowerCase()
+          .replace(/(^\s*\w|[.!?]\s+\w)/g, function (c) { return c.toUpperCase(); });
+        analyze();
+        pk.showToast("Converted to sentence case");
+      });
+
+      document.getElementById("wc-lower").addEventListener("click", function () {
+        input.value = input.value.toLowerCase();
+        analyze();
+        pk.showToast("Converted to lowercase");
+      });
+
+      analyze();
+    })();
+  </script>
+</body>
+</html>

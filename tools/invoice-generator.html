@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Invoice Generator (PDF &amp; Print, No Signup) — PlainKit</title>
+  <meta name="description" content="Make a clean client invoice in minutes and save it as a PDF. Add line items, tax, discounts, and payment notes. Free, no watermark, and drafts stay in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/invoice-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Invoice Generator — PlainKit">
+  <meta property="og:description" content="Create and print PDF invoices with zero signup or watermarks. Works right in your browser.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Invoice Generator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/invoice-generator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free browser-based invoice maker that exports clean, watermark-free PDFs."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://arsalfam1.github.io/plainkit/" },
+          { "@type": "ListItem", "position": 2, "name": "Invoice Generator", "item": "https://arsalfam1.github.io/plainkit/tools/invoice-generator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I save the invoice as a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click the 'Print / Save PDF' button, then choose 'Save as PDF' as the destination in your browser's print dialog. Everything except the invoice sheet itself is hidden automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my client details uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your invoice stays in your browser tab. If you click Save Draft, it stores the fields only inside your own browser's local storage on this device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this add a watermark or force an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No watermark, no signup, and no monthly limit. What you see in the live preview is exactly what gets saved to PDF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Invoice Generator</span>
+        </nav>
+        <h1>Invoice Generator</h1>
+        <p class="page-intro">Fill in the boxes on the left, check the sheet on the right, and hit Print / Save PDF. No watermarks, no logins.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <!-- Editor Panel -->
+        <section class="panel no-print" aria-label="Invoice details">
+          <div class="panel-title">
+            <span>Details</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="inv-save-draft">Save draft</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="inv-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="form-section-label">Invoice info</div>
+          <div class="field-grid-3">
+            <div class="field">
+              <label for="inv-number">Number</label>
+              <input type="text" id="inv-number" value="INV-001">
+            </div>
+            <div class="field">
+              <label for="inv-date">Issue date</label>
+              <input type="date" id="inv-date">
+            </div>
+            <div class="field">
+              <label for="inv-due">Due date</label>
+              <input type="date" id="inv-due">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px;">
+            <div class="field">
+              <label for="inv-currency">Currency</label>
+              <select id="inv-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="PKR">PKR (₨)</option>
+                <option value="INR">INR (₹)</option>
+                <option value="AED">AED</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inv-terms">Payment terms</label>
+              <input type="text" id="inv-terms" value="Due within 14 days">
+            </div>
+          </div>
+
+          <div class="form-section-label">From (your details)</div>
+          <div class="field">
+            <label for="inv-from-name">Your name or business</label>
+            <input type="text" id="inv-from-name" placeholder="e.g. Nadia Khan Design">
+          </div>
+          <div class="field">
+            <label for="inv-from-info">Address, email, or tax ID</label>
+            <textarea id="inv-from-info" rows="2" placeholder="email@yourdomain.com&#10;City, Country"></textarea>
+          </div>
+
+          <div class="form-section-label">Bill to (client details)</div>
+          <div class="field">
+            <label for="inv-to-name">Client name or company</label>
+            <input type="text" id="inv-to-name" placeholder="e.g. Northside Bakery">
+          </div>
+          <div class="field">
+            <label for="inv-to-info">Client address or email</label>
+            <textarea id="inv-to-info" rows="2" placeholder="billing@client.com&#10;City, Country"></textarea>
+          </div>
+
+          <div class="form-section-label">Line items</div>
+          <div style="display:grid;grid-template-columns:minmax(0,2.2fr) 74px 96px 34px;gap:8px;font-size:0.75rem;font-weight:600;color:var(--ink-muted);margin-bottom:6px;padding:0 2px;">
+            <span>Description</span>
+            <span>Qty</span>
+            <span>Rate</span>
+            <span></span>
+          </div>
+          <div id="inv-items-container"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="inv-add-item" style="margin-top:4px;">+ Add item</button>
+
+          <div class="form-section-label">Tax &amp; discount</div>
+          <div class="field-grid-3">
+            <div class="field">
+              <label for="inv-tax">Tax (%)</label>
+              <input type="number" id="inv-tax" min="0" max="100" step="0.1" value="0">
+            </div>
+            <div class="field">
+              <label for="inv-discount">Discount (%)</label>
+              <input type="number" id="inv-discount" min="0" max="100" step="0.1" value="0">
+            </div>
+            <div class="field">
+              <label for="inv-shipping">Extra fee</label>
+              <input type="number" id="inv-shipping" min="0" step="0.01" value="0">
+            </div>
+          </div>
+
+          <div class="form-section-label">Notes &amp; payment instructions</div>
+          <div class="field">
+            <label for="inv-notes" class="sr-only">Notes</label>
+            <textarea id="inv-notes" rows="3" placeholder="Bank transfer details, Payoneer info, or a short thank you."></textarea>
+          </div>
+        </section>
+
+        <!-- Preview Panel -->
+        <section aria-label="Invoice preview">
+          <div class="btn-row no-print" style="justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:0.875rem;font-weight:600;color:var(--ink-secondary);">Live preview</span>
+            <button type="button" class="btn btn-primary" id="inv-print">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Print / Save PDF
+            </button>
+          </div>
+
+          <article class="invoice-paper" id="invoice-preview">
+            <div class="inv-head">
+              <div>
+                <div class="inv-title">Invoice</div>
+                <div style="font-size:0.85rem;color:var(--ink-muted);margin-top:4px;" id="pv-terms">Due within 14 days</div>
+              </div>
+              <div class="inv-meta">
+                <div><strong>Invoice #:</strong> <span class="mono" id="pv-number">INV-001</span></div>
+                <div><strong>Issued:</strong> <span id="pv-date">—</span></div>
+                <div><strong>Due:</strong> <span id="pv-due">—</span></div>
+              </div>
+            </div>
+
+            <div class="inv-parties">
+              <div>
+                <div class="inv-party-label">From</div>
+                <div class="inv-party-name" id="pv-from-name">Your Business Name</div>
+                <div id="pv-from-info" style="white-space:pre-wrap;color:var(--ink-secondary);margin-top:2px;"></div>
+              </div>
+              <div>
+                <div class="inv-party-label">Bill To</div>
+                <div class="inv-party-name" id="pv-to-name">Client Name</div>
+                <div id="pv-to-info" style="white-space:pre-wrap;color:var(--ink-secondary);margin-top:2px;"></div>
+              </div>
+            </div>
+
+            <table class="inv-items-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Rate</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="pv-items-body"></tbody>
+            </table>
+
+            <div class="inv-totals">
+              <div class="inv-total-row">
+                <span>Subtotal</span>
+                <span class="mono" id="pv-subtotal">$0.00</span>
+              </div>
+              <div class="inv-total-row" id="pv-discount-row" hidden>
+                <span id="pv-discount-label">Discount</span>
+                <span class="mono" id="pv-discount">-$0.00</span>
+              </div>
+              <div class="inv-total-row" id="pv-tax-row" hidden>
+                <span id="pv-tax-label">Tax</span>
+                <span class="mono" id="pv-tax">$0.00</span>
+              </div>
+              <div class="inv-total-row" id="pv-shipping-row" hidden>
+                <span>Extra fee</span>
+                <span class="mono" id="pv-shipping">$0.00</span>
+              </div>
+              <div class="inv-total-row is-grand">
+                <span>Total due</span>
+                <span class="mono" id="pv-total">$0.00</span>
+              </div>
+            </div>
+
+            <div class="inv-notes" id="pv-notes" hidden></div>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <!-- Optional ad placement -->
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>A few quick tips before you send an invoice</h2>
+            <p>Most late payments happen because something small was missing, not because a client wanted to stall. Run through these three checks before you hit send:</p>
+            <ul>
+              <li><strong>Use a clear invoice number.</strong> Sequential numbers like <code>INV-001</code> or <code>2026-014</code> make it much easier for both sides to track payments later.</li>
+              <li><strong>Write a real due date.</strong> "Due within 14 days" is fine, but putting the exact calendar date next to it leaves zero room for guessing.</li>
+              <li><strong>Keep line items specific.</strong> "Homepage redesign — final milestone" is less likely to spark a back-and-forth email than "Design work."</li>
+            </ul>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>How do I save the invoice as a PDF?</summary>
+                <p>Click <strong>Print / Save PDF</strong>, then pick <strong>Save as PDF</strong> as the destination in your browser’s print window. Turn off "Headers and footers" in the print settings if you want the cleanest possible page.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Are my client details uploaded anywhere?</summary>
+                <p>No. Everything stays inside your browser. Clicking <strong>Save draft</strong> writes your fields to your device’s own local storage so you don’t have to retype your name next month.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Does this add a watermark or force an account?</summary>
+                <p>Never. The PDF you export is completely plain and belongs to you.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Check what to charge hourly or daily</small></a></li>
+              <li><a href="compound-interest-calculator.html">Compound Interest Calculator<small>Project savings over time</small></a></li>
+              <li><a href="word-counter.html">Word Counter<small>Check length and readability</small></a></li>
+              <li><a href="image-compressor.html">Image Compressor<small>Shrink photos for web or email</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "plainkit_invoice_draft_v1";
+      const pk = window.PlainKit;
+
+      function todayISO(offsetDays) {
+        const d = new Date();
+        d.setDate(d.getDate() + (offsetDays || 0));
+        return d.toISOString().slice(0, 10);
+      }
+
+      const defaultState = {
+        number: "INV-001",
+        date: todayISO(0),
+        due: todayISO(14),
+        currency: "USD",
+        terms: "Due within 14 days",
+        fromName: "",
+        fromInfo: "",
+        toName: "",
+        toInfo: "",
+        tax: 0,
+        discount: 0,
+        shipping: 0,
+        notes: "Thank you for the business. Please include the invoice number on your transfer.",
+        items: [
+          { desc: "Website layout & development", qty: 1, rate: 450 },
+          { desc: "Copy editing & SEO setup", qty: 2, rate: 60 },
+        ],
+      };
+
+      let state = JSON.parse(JSON.stringify(defaultState));
+
+      const fields = {
+        number: document.getElementById("inv-number"),
+        date: document.getElementById("inv-date"),
+        due: document.getElementById("inv-due"),
+        currency: document.getElementById("inv-currency"),
+        terms: document.getElementById("inv-terms"),
+        fromName: document.getElementById("inv-from-name"),
+        fromInfo: document.getElementById("inv-from-info"),
+        toName: document.getElementById("inv-to-name"),
+        toInfo: document.getElementById("inv-to-info"),
+        tax: document.getElementById("inv-tax"),
+        discount: document.getElementById("inv-discount"),
+        shipping: document.getElementById("inv-shipping"),
+        notes: document.getElementById("inv-notes"),
+      };
+
+      const itemsContainer = document.getElementById("inv-items-container");
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.items)) {
+              state = Object.assign({}, defaultState, parsed);
+            }
+          }
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function syncInputsFromState() {
+        Object.keys(fields).forEach(function (key) {
+          fields[key].value = state[key] == null ? "" : state[key];
+        });
+        renderItemInputs();
+        renderPreview();
+      }
+
+      function renderItemInputs() {
+        itemsContainer.innerHTML = "";
+        state.items.forEach(function (item, idx) {
+          const row = document.createElement("div");
+          row.className = "line-item-row";
+          row.innerHTML =
+            '<input type="text" placeholder="Item description" aria-label="Item description ' + (idx + 1) + '" value="' + pk.escapeHtml(item.desc) + '" data-field="desc">' +
+            '<input type="number" min="0" step="0.5" aria-label="Quantity ' + (idx + 1) + '" value="' + pk.escapeHtml(item.qty) + '" data-field="qty">' +
+            '<input type="number" min="0" step="0.01" aria-label="Rate ' + (idx + 1) + '" value="' + pk.escapeHtml(item.rate) + '" data-field="rate">' +
+            '<button type="button" class="btn-danger-ghost" aria-label="Remove item ' + (idx + 1) + '" title="Remove item">&times;</button>';
+
+          row.querySelectorAll("input").forEach(function (input) {
+            input.addEventListener("input", function () {
+              const f = input.getAttribute("data-field");
+              state.items[idx][f] = f === "desc" ? input.value : Number(input.value) || 0;
+              renderPreview();
+            });
+          });
+
+          row.querySelector("button").addEventListener("click", function () {
+            if (state.items.length === 1) {
+              state.items[0] = { desc: "", qty: 1, rate: 0 };
+              renderItemInputs();
+            } else {
+              state.items.splice(idx, 1);
+              renderItemInputs();
+            }
+            renderPreview();
+          });
+
+          itemsContainer.appendChild(row);
+        });
+      }
+
+      function formatDateNice(iso) {
+        if (!iso) return "—";
+        const parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function renderPreview() {
+        const cur = state.currency || "USD";
+        document.getElementById("pv-number").textContent = state.number || "—";
+        document.getElementById("pv-terms").textContent = state.terms || "";
+        document.getElementById("pv-date").textContent = formatDateNice(state.date);
+        document.getElementById("pv-due").textContent = formatDateNice(state.due);
+        document.getElementById("pv-from-name").textContent = state.fromName || "Your Business Name";
+        document.getElementById("pv-from-info").textContent = state.fromInfo || "";
+        document.getElementById("pv-to-name").textContent = state.toName || "Client Name";
+        document.getElementById("pv-to-info").textContent = state.toInfo || "";
+
+        const tbody = document.getElementById("pv-items-body");
+        let subtotal = 0;
+        tbody.innerHTML = state.items
+          .map(function (item) {
+            const qty = Number(item.qty) || 0;
+            const rate = Number(item.rate) || 0;
+            const amt = qty * rate;
+            subtotal += amt;
+            return (
+              "<tr>" +
+              "<td>" + (pk.escapeHtml(item.desc) || '<span style="color:var(--ink-muted)">Untitled item</span>') + "</td>" +
+              '<td class="num">' + qty + "</td>" +
+              '<td class="num">' + pk.formatMoney(rate, cur) + "</td>" +
+              '<td class="num">' + pk.formatMoney(amt, cur) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        const discountPct = Math.max(0, Math.min(100, Number(state.discount) || 0));
+        const taxPct = Math.max(0, Math.min(100, Number(state.tax) || 0));
+        const shipping = Math.max(0, Number(state.shipping) || 0);
+
+        const discountAmt = subtotal * (discountPct / 100);
+        const taxable = Math.max(0, subtotal - discountAmt);
+        const taxAmt = taxable * (taxPct / 100);
+        const total = taxable + taxAmt + shipping;
+
+        document.getElementById("pv-subtotal").textContent = pk.formatMoney(subtotal, cur);
+
+        const discRow = document.getElementById("pv-discount-row");
+        discRow.hidden = discountAmt <= 0;
+        document.getElementById("pv-discount-label").textContent = "Discount (" + discountPct + "%)";
+        document.getElementById("pv-discount").textContent = "-" + pk.formatMoney(discountAmt, cur);
+
+        const taxRow = document.getElementById("pv-tax-row");
+        taxRow.hidden = taxAmt <= 0;
+        document.getElementById("pv-tax-label").textContent = "Tax (" + taxPct + "%)";
+        document.getElementById("pv-tax").textContent = pk.formatMoney(taxAmt, cur);
+
+        const shipRow = document.getElementById("pv-shipping-row");
+        shipRow.hidden = shipping <= 0;
+        document.getElementById("pv-shipping").textContent = pk.formatMoney(shipping, cur);
+
+        document.getElementById("pv-total").textContent = pk.formatMoney(total, cur);
+
+        const notesEl = document.getElementById("pv-notes");
+        notesEl.hidden = !state.notes.trim();
+        notesEl.textContent = state.notes;
+      }
+
+      Object.keys(fields).forEach(function (key) {
+        fields[key].addEventListener("input", function () {
+          state[key] = fields[key].type === "number" ? Number(fields[key].value) || 0 : fields[key].value;
+          renderPreview();
+        });
+      });
+
+      document.getElementById("inv-add-item").addEventListener("click", function () {
+        state.items.push({ desc: "", qty: 1, rate: 0 });
+        renderItemInputs();
+        renderPreview();
+        const inputs = itemsContainer.querySelectorAll('input[data-field="desc"]');
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      document.getElementById("inv-save-draft").addEventListener("click", function () {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          pk.showToast("Draft saved in this browser");
+        } catch (e) {
+          pk.showToast("Could not save draft in browser storage");
+        }
+      });
+
+      document.getElementById("inv-reset").addEventListener("click", function () {
+        if (!window.confirm("Clear this invoice and start fresh?")) return;
+        state = JSON.parse(JSON.stringify(defaultState));
+        state.fromName = "";
+        state.fromInfo = "";
+        state.toName = "";
+        state.toInfo = "";
+        state.items = [{ desc: "", qty: 1, rate: 0 }];
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        syncInputsFromState();
+        pk.showToast("Invoice reset");
+      });
+
+      document.getElementById("inv-print").addEventListener("click", function () {
+        window.print();
+      });
+
+      loadDraft();
+      syncInputsFromState();
+    })();
+  </script>
+</body>
+</html>

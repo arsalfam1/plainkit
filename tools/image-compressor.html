@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Compressor &amp; Resizer (Private, No Upload) — PlainKit</title>
+  <meta name="description" content="Shrink JPG, PNG, and WebP images right inside your browser. Adjust quality, resize max width, convert to WebP, and download instantly with zero server uploads.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/image-compressor.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Image Compressor",
+        "url": "https://arsalfam1.github.io/plainkit/tools/image-compressor.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Local browser-based image compressor and resizer supporting JPEG, PNG, and WebP without uploading files to any server."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Compression and resizing run inside your browser using HTML5 Canvas. Your images never leave your computer or phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which format makes the smallest file for websites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WebP usually cuts file size by 25–35% compared to JPG at similar visual quality, and keeps transparency too."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Image Compressor &amp; Resizer</span>
+        </nav>
+        <h1>Image Compressor &amp; Resizer</h1>
+        <p class="page-intro">Drop a JPG, PNG, or WebP file below to shrink its file size or resize dimensions. Everything happens on your device—nothing is uploaded.</p>
+      </div>
+
+      <div class="tool-workspace is-wide-left" style="grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);">
+        <section class="panel" aria-label="Image settings">
+          <div class="panel-title"><span>Upload &amp; settings</span></div>
+
+          <div class="dropzone" id="ic-dropzone" tabindex="0" role="button" aria-label="Choose an image file">
+            <input type="file" id="ic-file" accept="image/jpeg,image/png,image/webp" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p><strong>Click to choose an image</strong> or drag it here</p>
+            <p style="font-size:0.8125rem;color:var(--ink-muted);margin:0;">Supports JPG, PNG, and WebP · stays private in your browser</p>
+          </div>
+
+          <div class="field" style="margin-top:18px;">
+            <label for="ic-format">Output format</label>
+            <select id="ic-format">
+              <option value="image/webp" selected>WebP (smallest for websites)</option>
+              <option value="image/jpeg">JPEG (widest compatibility)</option>
+              <option value="image/png">PNG (lossless, larger files)</option>
+            </select>
+          </div>
+
+          <div class="field" id="ic-quality-field">
+            <label for="ic-quality">
+              <span>Quality</span>
+              <span class="mono" id="ic-quality-out">78%</span>
+            </label>
+            <input type="range" id="ic-quality" min="10" max="100" step="2" value="78">
+            <span class="label-hint">Around 72–82% usually looks sharp while cutting most of the weight.</span>
+          </div>
+
+          <div class="field">
+            <label for="ic-max-width">Max width (px) <span class="label-hint">0 keeps original</span></label>
+            <input type="number" id="ic-max-width" min="0" max="8000" step="50" value="1600">
+          </div>
+
+          <p id="ic-note" style="font-size:0.84rem;color:var(--ink-muted);margin-top:8px;"></p>
+        </section>
+
+        <section class="panel" aria-label="Compression preview" aria-live="polite">
+          <div class="panel-title">
+            <span>Result</span>
+            <button type="button" class="btn btn-primary btn-sm" id="ic-download" disabled>Download image</button>
+          </div>
+
+          <div id="ic-empty" style="padding:48px 20px;text-align:center;color:var(--ink-muted);">
+            <p style="margin-bottom:4px;"><strong>No image selected yet.</strong></p>
+            <p style="font-size:0.9rem;margin:0;">Once you drop a file on the left, you’ll see the before/after sizes and preview here.</p>
+          </div>
+
+          <div id="ic-results" hidden>
+            <div class="result-hero">
+              <div class="result-label">Space saved</div>
+              <div class="result-big" id="ic-saved">—</div>
+              <div class="result-sub" id="ic-summary"></div>
+            </div>
+
+            <div class="stat-grid-3">
+              <div class="stat-box">
+                <div class="stat-name">Original size</div>
+                <div class="stat-val" id="ic-orig-size">—</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-name">New size</div>
+                <div class="stat-val" id="ic-new-size">—</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-name">New dimensions</div>
+                <div class="stat-val" id="ic-dims">—</div>
+              </div>
+            </div>
+
+            <div class="img-preview-grid">
+              <div class="img-preview-box">
+                <img id="ic-orig-img" alt="Original image preview">
+                <div class="img-preview-meta">
+                  <span>Original</span>
+                  <span class="mono" id="ic-orig-meta"></span>
+                </div>
+              </div>
+              <div class="img-preview-box">
+                <img id="ic-new-img" alt="Compressed image preview">
+                <div class="img-preview-meta">
+                  <span>Compressed</span>
+                  <span class="mono" id="ic-new-meta"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Why shrinking images matters</h2>
+            <p>A single phone photo straight from your camera can be 4–6 MB. Put three of those on a blog post or online shop page and visitors on mobile connections end up staring at a blank screen.</p>
+            <p>A quick rule of thumb: resize full-width blog images down to <strong>1200–1600 px</strong> wide and export as <strong>WebP</strong> at roughly <strong>78% quality</strong>. Most readers won't spot the difference, and your page will load much faster.</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Why did my PNG get bigger when I kept PNG format?</summary>
+                <p>PNG is lossless, so re-saving an already-optimized PNG through a browser canvas can sometimes grow slightly. Switching the output to <strong>WebP</strong> or <strong>JPEG</strong> fixes that right away.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What happens to transparent backgrounds if I pick JPEG?</summary>
+                <p>JPEG does not support transparency, so any see-through areas are filled with white. Keep <strong>WebP</strong> or <strong>PNG</strong> for logos and cutouts.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="word-counter.html">Word Counter<small>Check post length and readability</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Create PDF invoices</small></a></li>
+              <li><a href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Set your hourly or project rate</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      const dropzone = document.getElementById("ic-dropzone");
+      const fileInput = document.getElementById("ic-file");
+      const formatEl = document.getElementById("ic-format");
+      const qualityEl = document.getElementById("ic-quality");
+      const qualityOut = document.getElementById("ic-quality-out");
+      const qualityField = document.getElementById("ic-quality-field");
+      const maxWidthEl = document.getElementById("ic-max-width");
+      const downloadBtn = document.getElementById("ic-download");
+      const noteEl = document.getElementById("ic-note");
+
+      let currentFile = null;
+      let loadedImage = null;
+      let origUrl = null;
+      let newUrl = null;
+      let newBlob = null;
+
+      function loadFile(file) {
+        if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+          pk.showToast("Please pick a JPG, PNG, or WebP image.");
+          return;
+        }
+        currentFile = file;
+        if (origUrl) URL.revokeObjectURL(origUrl);
+        origUrl = URL.createObjectURL(file);
+
+        const img = new Image();
+        img.onload = function () {
+          loadedImage = img;
+          document.getElementById("ic-orig-img").src = origUrl;
+          document.getElementById("ic-orig-size").textContent = pk.formatBytes(file.size);
+          document.getElementById("ic-orig-meta").textContent = img.naturalWidth + "×" + img.naturalHeight;
+          document.getElementById("ic-empty").hidden = true;
+          document.getElementById("ic-results").hidden = false;
+          compress();
+        };
+        img.onerror = function () {
+          pk.showToast("Could not read that image file.");
+        };
+        img.src = origUrl;
+      }
+
+      function compress() {
+        const mime = formatEl.value;
+        const isPng = mime === "image/png";
+        qualityField.style.opacity = isPng ? "0.5" : "1";
+        qualityEl.disabled = isPng;
+        qualityOut.textContent = qualityEl.value + "%";
+        noteEl.textContent = isPng
+          ? "PNG is lossless, so quality slider is disabled. Resize width or switch to WebP for smaller files."
+          : "";
+
+        if (!loadedImage || !currentFile) return;
+
+        const maxW = Math.max(0, Number(maxWidthEl.value) || 0);
+        let targetW = loadedImage.naturalWidth;
+        let targetH = loadedImage.naturalHeight;
+        if (maxW > 0 && targetW > maxW) {
+          const ratio = maxW / targetW;
+          targetW = Math.round(maxW);
+          targetH = Math.round(targetH * ratio);
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+
+        if (mime === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, targetW, targetH);
+        }
+        ctx.drawImage(loadedImage, 0, 0, targetW, targetH);
+
+        const q = Number(qualityEl.value) / 100;
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) {
+              pk.showToast("Browser could not encode that format.");
+              return;
+            }
+            newBlob = blob;
+            if (newUrl) URL.revokeObjectURL(newUrl);
+            newUrl = URL.createObjectURL(blob);
+
+            document.getElementById("ic-new-img").src = newUrl;
+            document.getElementById("ic-new-size").textContent = pk.formatBytes(blob.size);
+            document.getElementById("ic-dims").textContent = targetW + "×" + targetH;
+            document.getElementById("ic-new-meta").textContent = targetW + "×" + targetH;
+
+            const diff = currentFile.size - blob.size;
+            const pct = currentFile.size > 0 ? Math.round((diff / currentFile.size) * 100) : 0;
+
+            if (diff >= 0) {
+              document.getElementById("ic-saved").textContent = pct + "% smaller";
+              document.getElementById("ic-summary").textContent =
+                "Saved " + pk.formatBytes(diff) + " (" + pk.formatBytes(currentFile.size) + " → " + pk.formatBytes(blob.size) + ").";
+            } else {
+              document.getElementById("ic-saved").textContent = "+" + Math.abs(pct) + "% larger";
+              document.getElementById("ic-summary").textContent =
+                "Try lowering the quality slider, reducing max width, or switching output to WebP.";
+            }
+
+            downloadBtn.disabled = false;
+          },
+          mime,
+          isPng ? undefined : q
+        );
+      }
+
+      dropzone.addEventListener("click", function () { fileInput.click(); });
+      dropzone.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+      });
+
+      ["dragenter", "dragover"].forEach(function (ev) {
+        dropzone.addEventListener(ev, function (e) {
+          e.preventDefault();
+          dropzone.classList.add("is-dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(function (ev) {
+        dropzone.addEventListener(ev, function (e) {
+          e.preventDefault();
+          dropzone.classList.remove("is-dragover");
+        });
+      });
+
+      dropzone.addEventListener("drop", function (e) {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) loadFile(files[0]);
+      });
+
+      formatEl.addEventListener("change", compress);
+      qualityEl.addEventListener("input", compress);
+      maxWidthEl.addEventListener("input", compress);
+
+      downloadBtn.addEventListener("click", function () {
+        if (!newBlob || !currentFile) return;
+        const extMap = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" };
+        const baseName = currentFile.name.replace(/\.[^.]+$/, "");
+        const ext = extMap[formatEl.value] || "webp";
+        const a = document.createElement("a");
+        a.href = newUrl;
+        a.download = baseName + "-compressed." + ext;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        pk.showToast("Downloaded " + a.download);
+      });
+
+      compress();
+    })();
+  </script>
+</body>
+</html>

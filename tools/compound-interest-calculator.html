@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest &amp; Savings Calculator (with Chart) — PlainKit</title>
+  <meta name="description" content="See how an initial deposit and monthly savings grow over time with compound interest. Includes optional inflation adjustment, growth chart, and CSV export.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://arsalfam1.github.io/plainkit/tools/compound-interest-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PlainKit Compound Interest Calculator",
+        "url": "https://arsalfam1.github.io/plainkit/tools/compound-interest-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free savings growth calculator with compounding options, inflation adjustment, SVG chart, and CSV download."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does compounding frequency actually change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Interest added monthly or daily starts earning its own interest slightly sooner than interest added once a year. Over long timeframes, the gap is noticeable but usually smaller than your contribution size or annual rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why include an inflation adjustment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A big number 20 years from now buys less than the same number buys today. Turning on inflation shows what your future balance feels like in today's money."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PlainKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F6B57"/>
+          <rect x="16" y="16" width="14" height="14" rx="3" fill="#F8F7F4"/>
+          <rect x="34" y="16" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="16" y="34" width="14" height="14" rx="3" fill="#B8DED3"/>
+          <rect x="34" y="34" width="14" height="14" rx="3" fill="#F8F7F4"/>
+        </svg>
+        <span>PlainKit</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="../index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Tools</a>
+          <span aria-hidden="true">/</span>
+          <span>Compound Interest Calculator</span>
+        </nav>
+        <h1>Compound Interest Calculator</h1>
+        <p class="page-intro">Check how steady monthly deposits grow over time—and see how much of the final number comes from your own money versus interest earned.</p>
+      </div>
+
+      <div class="tool-workspace is-wide-left" style="grid-template-columns:minmax(0,0.9fr) minmax(0,1.15fr);">
+        <section class="panel" aria-label="Savings inputs">
+          <div class="panel-title"><span>Your plan</span></div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="ci-currency">Currency</label>
+              <select id="ci-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="PKR">PKR (₨)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ci-initial">Starting deposit</label>
+              <input type="number" id="ci-initial" min="0" step="100" value="5000">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="ci-monthly">Monthly addition</label>
+              <input type="number" id="ci-monthly" min="0" step="50" value="300">
+            </div>
+            <div class="field">
+              <label for="ci-rate">Annual return (%)</label>
+              <div class="input-suffix">
+                <input type="number" id="ci-rate" min="0" max="50" step="0.1" value="7">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="ci-years">Timeframe (years)</label>
+              <input type="number" id="ci-years" min="1" max="60" step="1" value="15">
+            </div>
+            <div class="field">
+              <label for="ci-freq">Compounded</label>
+              <select id="ci-freq">
+                <option value="12" selected>Monthly</option>
+                <option value="4">Quarterly</option>
+                <option value="1">Yearly</option>
+                <option value="365">Daily</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:16px;">
+            <label for="ci-inflation">Expected inflation (% / yr) <span class="label-hint">0 to turn off</span></label>
+            <div class="input-suffix">
+              <input type="number" id="ci-inflation" min="0" max="30" step="0.1" value="0">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Growth results" aria-live="polite">
+          <div class="panel-title">
+            <span>Projected balance</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="ci-csv">Export CSV</button>
+          </div>
+
+          <div class="result-hero">
+            <div class="result-label" id="ci-hero-label">Future balance after 15 years</div>
+            <div class="result-big" id="ci-total">$0.00</div>
+            <div class="result-sub" id="ci-real-note"></div>
+          </div>
+
+          <div class="stat-grid-3">
+            <div class="stat-box">
+              <div class="stat-name">You put in</div>
+              <div class="stat-val" id="ci-contributed">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Interest earned</div>
+              <div class="stat-val" id="ci-interest">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-name">Growth multiple</div>
+              <div class="stat-val" id="ci-multiple">1.0×</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="ci-chart" viewBox="0 0 560 220" width="100%" role="img" aria-label="Savings growth chart comparing contributions to total balance"></svg>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#0F6B57"></span>Total balance</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#C8C4B8"></span>Your contributions</span>
+            </div>
+          </div>
+
+          <details class="schedule-toggle">
+            <summary>Show year-by-year breakdown</summary>
+            <div class="table-scroll" style="max-height:300px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th class="num">Contributed</th>
+                    <th class="num">Interest</th>
+                    <th class="num">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="ci-table-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <section class="article-section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose">
+            <h2>Why the curve bends upward later on</h2>
+            <p>During the first few years of saving, almost all of the progress comes from your own monthly deposits. That part can feel slow. Later on, the interest earned in a single year starts competing with—and eventually passing—what you add yourself.</p>
+            <p>This calculator uses month-by-month simulation with the compounding frequency you pick, so deposits added along the way are treated fairly instead of dumped in all at once.</p>
+
+            <h2>Common questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Does this account for taxes or fund fees?</summary>
+                <p>No. To get a closer real-world picture, subtract your investment's annual fee (for example, 0.2% or 0.5%) from the return rate you enter.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Why is my real purchasing power lower with inflation on?</summary>
+                <p>Prices rise over time. Entering 2.5% or 3% inflation adjusts your future balance back into what that money could buy today, which helps with realistic retirement or goal planning.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="related-sidebar" aria-label="Related tools">
+            <h2>More tools</h2>
+            <ul class="related-list">
+              <li><a href="loan-calculator.html">Loan &amp; Mortgage Calculator<small>Compare extra payments &amp; interest</small></a></li>
+              <li><a href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Set a sustainable hourly rate</small></a></li>
+              <li><a href="invoice-generator.html">Invoice Generator<small>Send clean PDF invoices</small></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>&copy; <span data-year>2026</span> PlainKit</span>
+        <span><a href="../index.html">Tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    (function () {
+      const pk = window.PlainKit;
+      const ids = ["ci-currency", "ci-initial", "ci-monthly", "ci-rate", "ci-years", "ci-freq", "ci-inflation"];
+      const els = {};
+      ids.forEach(function (id) { els[id] = document.getElementById(id); });
+
+      let lastRows = [];
+
+      function calculate() {
+        const cur = els["ci-currency"].value;
+        const initial = Math.max(0, Number(els["ci-initial"].value) || 0);
+        const monthly = Math.max(0, Number(els["ci-monthly"].value) || 0);
+        const annualRate = Math.max(0, Number(els["ci-rate"].value) || 0) / 100;
+        const years = Math.max(1, Math.min(60, Math.round(Number(els["ci-years"].value) || 1)));
+        const freq = Number(els["ci-freq"].value) || 12;
+        const inflation = Math.max(0, Number(els["ci-inflation"].value) || 0) / 100;
+
+        // Convert nominal annual rate compounded `freq` times into an effective monthly rate
+        const effMonthlyRate = Math.pow(1 + annualRate / freq, freq / 12) - 1;
+
+        let balance = initial;
+        let contributed = initial;
+        const series = [{ year: 0, contributed: initial, interest: 0, balance: initial }];
+
+        for (let y = 1; y <= years; y++) {
+          for (let m = 1; m <= 12; m++) {
+            balance = balance * (1 + effMonthlyRate) + monthly;
+            contributed += monthly;
+          }
+          series.push({
+            year: y,
+            contributed: contributed,
+            interest: Math.max(0, balance - contributed),
+            balance: balance,
+          });
+        }
+
+        const totalInterest = Math.max(0, balance - contributed);
+        const realBalance = inflation > 0 ? balance / Math.pow(1 + inflation, years) : balance;
+
+        document.getElementById("ci-hero-label").textContent =
+          "Projected balance after " + years + (years === 1 ? " year" : " years");
+        document.getElementById("ci-total").textContent = pk.formatMoney(balance, cur);
+        document.getElementById("ci-contributed").textContent = pk.formatMoney(contributed, cur);
+        document.getElementById("ci-interest").textContent = pk.formatMoney(totalInterest, cur);
+        document.getElementById("ci-multiple").textContent =
+          contributed > 0 ? (balance / contributed).toFixed(2) + "×" : "—";
+
+        const realNote = document.getElementById("ci-real-note");
+        if (inflation > 0) {
+          realNote.textContent =
+            "Adjusted for " + (inflation * 100).toFixed(1) + "% inflation, that equals about " +
+            pk.formatMoney(realBalance, cur) + " in today's money.";
+        } else {
+          realNote.textContent =
+            "Interest makes up " + (balance > 0 ? Math.round((totalInterest / balance) * 100) : 0) +
+            "% of your ending balance.";
+        }
+
+        lastRows = series;
+        renderChart(series, cur);
+
+        const tbody = document.getElementById("ci-table-body");
+        tbody.innerHTML = series
+          .slice(1)
+          .map(function (r) {
+            return (
+              "<tr>" +
+              "<td>Year " + r.year + "</td>" +
+              '<td class="num">' + pk.formatMoney(r.contributed, cur) + "</td>" +
+              '<td class="num">' + pk.formatMoney(r.interest, cur) + "</td>" +
+              '<td class="num"><strong>' + pk.formatMoney(r.balance, cur) + "</strong></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function compactMoney(v) {
+        if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
+        if (v >= 1e3) return (v / 1e3).toFixed(0) + "k";
+        return String(Math.round(v));
+      }
+
+      function renderChart(series) {
+        const svg = document.getElementById("ci-chart");
+        const W = 560, H = 220;
+        const padL = 52, padR = 14, padT = 14, padB = 28;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxVal = Math.max(10, series[series.length - 1].balance * 1.08);
+        const maxYear = series[series.length - 1].year;
+
+        function x(yr) { return padL + (yr / maxYear) * plotW; }
+        function y(val) { return padT + plotH - (val / maxVal) * plotH; }
+
+        let grid = "";
+        for (let i = 0; i <= 4; i++) {
+          const val = (maxVal / 4) * i;
+          const yy = y(val);
+          grid += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#E8E6DF" stroke-width="1"/>';
+          grid += '<text x="' + (padL - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" fill="#706E67" font-size="11" font-family="JetBrains Mono, monospace">' + compactMoney(val) + "</text>";
+        }
+
+        const totalPts = series.map(function (p) { return x(p.year).toFixed(1) + "," + y(p.balance).toFixed(1); }).join(" ");
+        const contribPts = series.map(function (p) { return x(p.year).toFixed(1) + "," + y(p.contributed).toFixed(1); }).join(" ");
+
+        const totalArea = "M" + padL + "," + (padT + plotH) + " L" + series.map(function (p) { return x(p.year).toFixed(1) + "," + y(p.balance).toFixed(1); }).join(" L") + " L" + x(maxYear).toFixed(1) + "," + (padT + plotH) + " Z";
+        const contribArea = "M" + padL + "," + (padT + plotH) + " L" + series.map(function (p) { return x(p.year).toFixed(1) + "," + y(p.contributed).toFixed(1); }).join(" L") + " L" + x(maxYear).toFixed(1) + "," + (padT + plotH) + " Z";
+
+        const step = Math.max(1, Math.ceil(maxYear / 6));
+        let xLabels = "";
+        for (let yr = 0; yr <= maxYear; yr += step) {
+          xLabels += '<text x="' + x(yr).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#706E67" font-size="11" font-family="DM Sans, sans-serif">Yr ' + yr + "</text>";
+        }
+
+        svg.innerHTML =
+          grid +
+          '<path d="' + totalArea + '" fill="rgba(15, 107, 87, 0.14)"/>' +
+          '<path d="' + contribArea + '" fill="rgba(200, 196, 184, 0.45)"/>' +
+          '<polyline points="' + contribPts + '" fill="none" stroke="#9B968A" stroke-width="2" stroke-linejoin="round"/>' +
+          '<polyline points="' + totalPts + '" fill="none" stroke="#0F6B57" stroke-width="2.5" stroke-linejoin="round"/>' +
+          xLabels;
+      }
+
+      document.getElementById("ci-csv").addEventListener("click", function () {
+        const rows = [["Year", "Contributed", "Interest Earned", "Ending Balance"]];
+        lastRows.forEach(function (r) {
+          rows.push([r.year, r.contributed.toFixed(2), r.interest.toFixed(2), r.balance.toFixed(2)]);
+        });
+        pk.downloadCsv("compound-interest-schedule.csv", rows);
+      });
+
+      ids.forEach(function (id) {
+        els[id].addEventListener("input", calculate);
+        els[id].addEventListener("change", calculate);
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
